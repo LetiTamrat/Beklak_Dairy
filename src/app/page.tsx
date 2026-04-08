@@ -6,8 +6,7 @@ import { homeContent, productsContent } from "@/data/content";
 const homeImages = {
   milkSplash:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuARiXLCY1MF6g067lSM_at76fnOgr7BUEH-_jplin-dyssvW7TpsgSpODFGlYElX3MkeVZAj7jslaEjmWkogVIGsABo4XKeicWXnb4Zif27mfFCx5k8UbmWQBfAw7oFNiNthjV9xSpHM_A4HNEuvL3qXFnZZraX-4JX5Q7Ix_M7AmHCzhyJtK4eUhpBtczBNWazQjbVptJ9UaD5mcUwpm07ldvCzAdwhQpmFz_bffVSu-5YUP-xg1hVSGxNut8uo_efcVbl2zhvqVef",
-  yoghurtBottle:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBQM1xO-gmXU5Z94uXvh26upiFaPaZx-evv_j01kYJzIdyrmUocnS2nsDeFNSq-2i0eYHbeflGG7Ter8hE-p-OTko6TSpwaXS6xWgz3EYEuvzaAjzDIVNV7CyXDLlOKwpci6d5tQxO0o2uxs-sFAe3fW93I0YcwgSytpVN1c5PG5U4m4pkHk1-Tx0v1SWRha7WkIUnMF6ImKReIS7vVhW4XuDKL6meVYIyPqimlMXGNNDt9nzwLnb0RJpKpoPjYxZT7isu70vA6j6Ts",
+  yoghurtBottle: "/Cup PNG.png",
   cheeseWheel:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuAbIukDvzJ_256h7cvX-TCyN5YshBhbJLbvK1Hhti_DjskywORuzj_hKs7xRsnEZhZkbovXnQBr0zn3jRMvZkIhJd2vbTsNnIZHlNf5W_Uo0sxQEM0inAMtLamgGStVrQzTRDpdkS8Jcuuwy_gvhFHkfT8FECZ50DjDfZJnv4fvbe4KXZEcp0mdG5rxjFgCd32NA98ADGLxlQwRSiwFsNe7btZbuOULxhzoMcVHEEWQOL2nwRZVnvVxWG5JaZpfgfmi70DF7vE9UJyD",
   highlands:
@@ -73,7 +72,7 @@ export default function HomePage() {
             <div className="absolute right-10 top-5 h-80 w-64 rotate-2 transition duration-500 hover:rotate-6">
               <Image
                 src={homeImages.yoghurtBottle}
-                alt="Beklac yogurt bottle"
+                alt="Beklac product cup"
                 fill
                 className="object-contain drop-shadow-2xl"
                 sizes="(max-width: 1024px) 50vw, 320px"

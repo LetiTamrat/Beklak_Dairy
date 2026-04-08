@@ -8,8 +8,7 @@ const productsImages = {
     "https://lh3.googleusercontent.com/aida-public/AB6AXuDP1DrId2UlaHcyYVLKYXQe16lmg-cOBw6jUam8w6hP6zXgZ03oi-CLApoZvJV1XsZmmlW0NcgyeS01QDPj0pdiyKVjwYHFYTS-F65jtG675wAU3gRTkRc90hMOpUMReVSX1c-IWYRLpjGwEXPAl7rST3U1Ib548eRsK4e7_TTWj5-S2j6Aqz8NA5JKHV8_ck0PT5nyIpiWt8aM4KwTGOCxxegvb-MWfm3jk13cIh9pCxrU12yoWCdDV14_dSUTHc3maA-_YL6QYpM0",
   featuredCheese:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCrkd44vUVvWfcgd5Cx1FL1A0GK8vYksX3430BQWzXVVhCZOeKNSJZ4z3z0RLGy2DFSTdbFTA6I0xz2cWVh7NPvw7h7SY9ViCSkliUDfpa3kvcMpi5L_nFTka_pH01W2UEBo8PX4QwPepSgMWXnjZZVaNDakFpsoykRz28LfiHaWlzULWTZY7wi6yG58oCLMC1Nc6PM3vwcLxwLFyIQMefsl9OzYYM7lQSAV8PEAVapWL6jrO5XWJ_ad2hCyo4cEhILAXXb2D3cI1p0",
-  butter:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuAMH1Ryab5BAdFVivPJyjOMbcuUM1r670xm5BrtXuTKEqlS7JWhz0DeiEYeWhBLfkfglQKB7oGm8yiCiEzOlaSmN0n3KoA8pxbducVr6w1M1pLp0QQV3I8lKNkhG9higVO_0AiftnJ-b9n6oXnBYNy8L7_fx4GcA-4AdmJvMhlYlxChwGz3jiFF5wUlsoywvqqfMM1jn4DS8JX_ZnYl-oxkQgPFuzP7sZ_DsPWBWrwg0weiv6CLSY6OyUAYCvtLH5dyh1b232zNO67x",
+  butter: "/Cup PNG.png",
   cows:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuB9PSNEdrNnm6kB_l3o-s4G3Sgt7Wh3RUKEedHo2mSMiIP_qnWBZYTXeupLiUrDjyHBNTp9_1PWssmvOuEwGLY0cp-bqkTCeC-9PQqSDv8cWltEM10wd3Vo_Al19c2aJfqsLhaF7DNTy8mrOgzpO3ee1Nyiq0w86ksbk2-i0ItvtZ8gGaQ_BRGMvwOCmCwKO0H9TaIjSWExPLnmWbICHGvd4O5vNCjJ5ape_GUywCqXTA-YCy8JEQepk4ZaNZelfX1JLqxzGUe7iO5o",
 };
@@ -36,7 +35,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="sticky top-[130px] z-40 border-y border-[var(--color-outline-variant)]/25 bg-[var(--color-surface)]/90 py-4 backdrop-blur-md md:top-20">
+      <section className="sticky top-[130px] z-40 border-y border-[var(--color-outline-variant)]/25 bg-[var(--color-surface)]/90 py-4 backdrop-blur-md md:top-28">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-6">
           <div className="flex flex-wrap gap-2">
             {productsContent.categories.map((category, index) => (
@@ -140,7 +139,7 @@ export default function ProductsPage() {
               </p>
             </div>
             <div className="relative aspect-square overflow-hidden rounded-2xl">
-              <Image src={productsImages.butter} alt="Butter block" fill className="object-contain" sizes="(max-width: 768px) 100vw, 30vw" />
+              <Image src={productsImages.butter} alt="Beklac product cup" fill className="object-contain" sizes="(max-width: 768px) 100vw, 30vw" />
             </div>
           </article>
         </div>

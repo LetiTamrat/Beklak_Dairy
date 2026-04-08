@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -27,12 +28,20 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
       </a>
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/40 bg-white/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 md:px-6">
+        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 md:h-28 md:px-6">
           <Link
             href="/"
-            className="font-headline text-2xl font-extrabold tracking-tight text-[var(--color-primary)]"
+            className="inline-flex items-center rounded-xl p-1 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40"
           >
-            {companyProfile.name}
+            <Image
+              src="/Beklak Logo-14.png"
+              alt={`${companyProfile.name} logo`}
+              width={368}
+              height={112}
+              className="h-16 w-auto object-contain md:h-24"
+              sizes="(max-width: 768px) 210px, 315px"
+            />
+            <span className="sr-only">{companyProfile.name}</span>
           </Link>
 
           <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
@@ -89,16 +98,23 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
         </nav>
       </header>
 
-      <main id="main-content" className="pt-[130px] md:pt-20">
+      <main id="main-content" className="pt-[130px] md:pt-28">
         {children}
       </main>
 
       <footer className="mt-16 border-t border-slate-200 bg-slate-50/70">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-12 md:grid-cols-4">
           <div>
-            <h3 className="font-headline text-xl font-bold text-[var(--color-primary)]">
-              {companyProfile.name}
-            </h3>
+            <Link href="/" className="inline-flex items-center">
+              <Image
+                src="/Beklak Logo-14.png"
+                alt={`${companyProfile.name} logo`}
+                width={340}
+                height={104}
+                className="h-20 w-auto object-contain"
+                sizes="263px"
+              />
+            </Link>
             <p className="mt-4 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
               {companyProfile.summary}
             </p>

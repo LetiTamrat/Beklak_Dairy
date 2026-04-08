@@ -59,12 +59,25 @@ export default function ContactPage() {
 
               <label className="space-y-2 text-sm">
                 <span className="font-label font-medium text-[var(--color-on-surface-variant)]">Subject</span>
-                <select className="w-full rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 outline-none transition focus:border-[var(--color-primary)]">
-                  <option>Product inquiry</option>
-                  <option>Distribution partnership</option>
-                  <option>Community/CSR collaboration</option>
-                  <option>General question</option>
-                </select>
+                <div className="relative">
+                  <select
+                    defaultValue="Product inquiry"
+                    className="w-full appearance-none rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 pr-12 text-[var(--color-on-surface)] outline-none transition focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10"
+                  >
+                    <option value="Product inquiry">Product inquiry</option>
+                    <option value="Distribution partnership">Distribution partnership</option>
+                    <option value="Community/CSR collaboration">Community/CSR collaboration</option>
+                    <option value="General question">General question</option>
+                  </select>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-primary)]"
+                  >
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
               </label>
 
               <label className="space-y-2 text-sm">

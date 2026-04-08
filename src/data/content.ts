@@ -145,8 +145,7 @@ export const productsContent = {
       name: "Butter",
       description:
         "Cream-based butter line produced for dependable texture, flavor, and everyday use.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuAMH1Ryab5BAdFVivPJyjOMbcuUM1r670xm5BrtXuTKEqlS7JWhz0DeiEYeWhBLfkfglQKB7oGm8yiCiEzOlaSmN0n3KoA8pxbducVr6w1M1pLp0QQV3I8lKNkhG9higVO_0AiftnJ-b9n6oXnBYNy8L7_fx4GcA-4AdmJvMhlYlxChwGz3jiFF5wUlsoywvqqfMM1jn4DS8JX_ZnYl-oxkQgPFuzP7sZ_DsPWBWrwg0weiv6CLSY6OyUAYCvtLH5dyh1b232zNO67x",
+      image: "/Cup PNG.png",
       source: "pdf-derived" as CopySource,
     },
   ],
