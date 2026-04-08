@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #003885;
+  --color-primary-container: #27509e;
+  --color-secondary: #006e1c;
+  --color-secondary-container: #91f78e;
+  --color-tertiary: #5a3300;
+  --color-surface: #faf9f9;
+  --color-surface-container-low: #f4f3f3;
+  --color-surface-container: #efeeed;
+  --color-surface-container-high: #e9e8e8;
+  --color-surface-container-highest: #e3e2e2;
+  --color-surface-container-lowest: #ffffff;
+  --color-outline-variant: #c3c6d3;
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #434651;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-inter), sans-serif;
+}
+
+.font-headline {
+  font-family: var(--font-plus-jakarta), sans-serif;
+}
+
+.font-label {
+  font-family: var(--font-work-sans), sans-serif;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.organic-shape {
+  clip-path: polygon(8% 0%, 100% 0%, 94% 100%, 0% 100%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: #d9e2ff;
+  color: #001944;
+}
