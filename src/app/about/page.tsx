@@ -120,7 +120,8 @@ export default function AboutPage() {
             {aboutContent.values.map((value) => (
               <article
                 key={value.title}
-                className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20">
+                className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20"
+              >
                 <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">
                   {value.title}
                 </h3>
@@ -188,7 +189,8 @@ export default function AboutPage() {
                   index === 0
                     ? "md:col-span-2 md:row-span-2 md:min-h-[540px]"
                     : "min-h-[260px]"
-                }`}>
+                }`}
+              >
                 <Image
                   src={card.image}
                   alt={card.name}

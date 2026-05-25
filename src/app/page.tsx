@@ -17,6 +17,7 @@ const homeImages = {
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBxziL95quEk-fSuFRJ4Uu4ONHlqXyCXEEc9rUomfFIb_52ajI6iTDM8-qVOE9UJpa9ffuocjy6SeU4pPzMTLMWn-wty8ZTgqaKcaB0tLzqKyIiwkI_22zNE4ch4_AnhZb6j0EWyvZD85R5gU_oWHSslLGl3lHGefXkxO6ciI_bAn2OuHbQpqTvDyNUn2ilgok3m3dRUz9RlhOlXuYTmNzDjYT2bM7imnq6KCIgRgT5Yd5JVRxHoP8AzpeD8Y6_saYmNeTxLQJK32xS",
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const qualityMarks = [
   "Strict Hygiene",
   "Quality Testing",
@@ -83,7 +84,7 @@ export default function HomePage() {
             </span>
 
             {/* TITLE */}
-            <h1 className="mt-7 font-headline text-4xl font-black leading-[0.95] tracking-[-0.035em] text-white sm:text-5xl md:text-7xl xl:text-8xl">
+            <h1 className="mt-7 font-headline text-4xl font-black leading-[0.95] tracking-[-0.035em] text-white sm:text-5xl md:text-6xl lg:text-7xl">
               {homeContent.heroTitle}
             </h1>
 
@@ -148,7 +149,7 @@ export default function HomePage() {
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl">
               <Image
-                src={homeImages.highlands}
+                src="/Grass Background.jpg"
                 alt="Beklac Dairy sourcing farms"
                 fill
                 className="object-cover"
@@ -157,17 +158,17 @@ export default function HomePage() {
             </div>
 
             {/* INSET CORNER CARD */}
-            <div className="absolute bottom-0 right-0 rounded-tl-[120px] rounded-br-[2.5rem] bg-[#eef1d6] pb-6 pt-12 pl-12 pr-6 shadow-[-8px_-8px_16px_rgba(0,0,0,0.05)]">
+            <div className="absolute bottom-0 right-0 rounded-tl-[120px] rounded-br-[2.5rem] bg-[var(--color-secondary)] pb-6 pt-12 pl-12 pr-6 shadow-[-8px_-8px_16px_rgba(0,0,0,0.15)]">
               <div className="flex flex-col">
-                <p className="text-xs font-semibold text-[var(--color-primary)]/80">
+                <p className="text-xs font-semibold text-white/90">
                   Daily Production
                 </p>
 
-                <h3 className="mt-1 text-4xl font-black text-[var(--color-primary)] tracking-tight">
+                <h3 className="mt-1 text-4xl font-black text-white tracking-tight">
                   100<span className="text-3xl">%</span>
                 </h3>
 
-                <p className="mt-1 text-xs font-medium text-[var(--color-primary)]/80">
+                <p className="mt-1 text-xs font-medium text-white/90">
                   Fresh Quality Milk
                 </p>
               </div>
@@ -250,6 +251,15 @@ export default function HomePage() {
                 <p className="mt-3 max-w-sm text-sm text-white/90 drop-shadow-sm">
                   {productsContent.heroSubtitle}
                 </p>
+
+                <div className="mt-4 flex gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1 bg-emerald-400/20 text-emerald-200 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm border border-emerald-300/30">
+                    Fresh
+                  </span>
+                  <span className="inline-flex items-center gap-1 bg-emerald-400/20 text-emerald-200 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm border border-emerald-300/30">
+                    Certified
+                  </span>
+                </div>
               </div>
             </article>
 
@@ -269,6 +279,14 @@ export default function HomePage() {
                 <h3 className="font-headline text-2xl font-bold drop-shadow-md">
                   Nutritious Cultured Products
                 </h3>
+                <div className="mt-3 flex gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1 bg-white/20 text-white px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm border border-white/30">
+                    Probiotic
+                  </span>
+                  <span className="inline-flex items-center gap-1 bg-white/20 text-white px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm border border-white/30">
+                    Nutritious
+                  </span>
+                </div>
               </div>
             </article>
 
@@ -289,6 +307,10 @@ export default function HomePage() {
                 <p className="mt-2 text-sm leading-relaxed text-white/90 drop-shadow-sm">
                   Rich cream for everyday use and food service applications.
                 </p>
+
+                <span className="mt-3 inline-flex items-center gap-1 bg-white/20 text-white px-3 py-1 rounded-full text-xs font-semibold w-fit">
+                  Premium
+                </span>
               </div>
             </article>
 
@@ -309,8 +331,83 @@ export default function HomePage() {
                   Cream-based butter crafted for consistency and dependable
                   flavor.
                 </p>
+
+                <span className="mt-3 inline-flex items-center gap-1 bg-white/20 text-white px-3 py-1 rounded-full text-xs font-semibold w-fit">
+                  Artisanal
+                </span>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CUSTOMERS TRUST BEKLAC */}
+      <section className="bg-[var(--color-surface-container-low)] py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="text-center font-headline text-2xl font-extrabold text-[var(--color-primary)] md:text-5xl">
+            Why Customers Trust Beklac
+          </h2>
+          <p className="mx-auto mt-4 max-w-4xl text-center text-lg text-[var(--color-on-surface-variant)]">
+            From sourcing and testing to packaging and delivery, our quality
+            standards are built into every product line.
+          </p>
+
+          <div className="mt-12 rounded-[2rem] bg-white p-8 shadow-sm">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+              {qualityMarks.map((mark) => (
+                <div
+                  key={mark}
+                  className="rounded-2xl bg-[var(--color-surface-container-low)] px-6 py-6 text-center hover:shadow-md transition duration-300 hover:-translate-y-1">
+                  <div className="flex justify-center mb-3">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] text-lg">
+                      ✓
+                    </div>
+                  </div>
+                  <h3 className="font-headline font-extrabold text-[var(--color-primary)] text-sm leading-snug">
+                    {mark}
+                  </h3>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 flex justify-center">
+            <Image
+              src="/Beklak Logo-14.png"
+              alt="Beklac certification logo"
+              width={60}
+              height={60}
+              className="rounded-lg"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* NEWSLETTER SECTION */}
+      <section className="bg-[var(--color-surface)] py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="rounded-[2rem] bg-[var(--color-primary)] p-10 text-white md:p-16">
+            <span className="inline-block font-label text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">
+              Beklac Updates
+            </span>
+            <h2 className="mt-4 font-headline text-4xl font-extrabold md:text-5xl">
+              Stay informed on product updates and distribution news.
+            </h2>
+            <p className="mt-6 text-lg text-blue-100">
+              Subscribe for dairy updates, announcements, and practical insights
+              from the Beklac production team.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center">
+              <input
+                type="email"
+                placeholder="you@example.com"
+                className="flex-1 rounded-full border-2 border-white/20 bg-white/10 px-6 py-3 placeholder-white/60 text-white outline-none transition focus:border-white focus:bg-white/20"
+              />
+              <button className="rounded-full bg-white px-8 py-3 font-headline text-sm font-bold uppercase tracking-wide text-[var(--color-primary)] transition hover:bg-gray-100">
+                Subscribe
+              </button>
+            </div>
           </div>
         </div>
       </section>
