@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 import { companyProfile, contactContent, navLinks } from "@/data/content";
@@ -15,6 +18,80 @@ function isActivePath(currentPath: string, href: string) {
   }
 
   return currentPath.startsWith(href);
+}
+
+function MobileMenu({
+  navLinks,
+  currentPath,
+}: {
+  navLinks: { href: string; label: string }[];
+  currentPath: string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((s) => !s)}
+        aria-expanded={open}
+        aria-label={open ? "Close menu" : "Open menu"}
+        className="md:hidden inline-flex items-center justify-center rounded-lg p-2 hover:bg-white/10">
+        <svg
+          className="h-6 w-6 text-[var(--color-on-surface)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor">
+          {open ? (
+            <path
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          ) : (
+            <path
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M4 7h16M4 12h16M4 17h16"
+            />
+          )}
+        </svg>
+      </button>
+
+      <div
+        className={`absolute top-full left-0 right-0 z-50 md:hidden ${open ? "block" : "hidden"}`}>
+        <div className="bg-white/95 backdrop-blur-md border-t border-white/60 px-4 py-4">
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => {
+              const active = isActivePath(currentPath, link.href);
+
+              return (
+                <Link
+                  key={`mobile-${link.href}`}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className={`block px-4 py-3 font-headline text-sm font-semibold transition-colors duration-200 ${
+                    active
+                      ? "text-[var(--color-primary)] bg-white/0 border-l-4 border-[var(--color-primary)] pl-3"
+                      : "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)] hover:bg-white/5"
+                  }`}>
+                  {link.label}
+                </Link>
+              );
+            })}
+
+            <Link
+              href="/order"
+              className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-[var(--color-primary)] px-4 py-3 font-headline text-sm font-bold text-white">
+              Order Now
+            </Link>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }
 
 export default function SiteShell({ currentPath, children }: SiteShellProps) {
@@ -42,56 +119,39 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
             <span className="sr-only">{companyProfile.name}</span>
           </Link>
 
-          <nav
-            className="hidden items-center gap-7 md:flex"
-            aria-label="Primary navigation">
-            {navLinks.map((link) => {
-              const active = isActivePath(currentPath, link.href);
+          {/* Right side: nav + actions */}
+          <div className="flex items-center gap-4">
+            <nav
+              className="hidden md:flex items-center gap-6"
+              aria-label="Primary navigation">
+              {navLinks.map((link) => {
+                const active = isActivePath(currentPath, link.href);
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`font-headline text-sm font-semibold tracking-tight transition ${
-                    active
-                      ? "border-b-2 border-[var(--color-primary)] pb-1 text-[var(--color-primary)]"
-                      : "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)]"
-                  }`}>
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`font-headline text-sm font-semibold tracking-tight px-2 py-1 transition-colors duration-200 ${
+                      active
+                        ? "text-[var(--color-primary)] border-b-2 border-[var(--color-primary)] pb-1"
+                        : "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1"
+                    }`}>
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
 
-          <button
-            type="button"
-            className="rounded-full bg-[var(--color-primary)] px-5 py-2.5 font-headline text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition hover:scale-[1.02]">
-            Order Now
-          </button>
-        </div>
+            <button
+              type="button"
+              className="hidden md:inline-flex rounded-full bg-[var(--color-primary)] px-5 py-2.5 font-headline text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition hover:scale-[1.02]">
+              Order Now
+            </button>
 
-        <nav
-          className="border-t border-white/60 px-4 py-2 md:hidden"
-          aria-label="Mobile navigation">
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-            {navLinks.map((link) => {
-              const active = isActivePath(currentPath, link.href);
-
-              return (
-                <Link
-                  key={`mobile-${link.href}`}
-                  href={link.href}
-                  className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
-                    active
-                      ? "bg-[var(--color-primary)] text-white"
-                      : "bg-[var(--color-surface-container-low)] text-[var(--color-on-surface-variant)]"
-                  }`}>
-                  {link.label}
-                </Link>
-              );
-            })}
+            {/* Mobile hamburger */}
+            <MobileMenu navLinks={navLinks} currentPath={currentPath} />
           </div>
-        </nav>
+        </div>
       </header>
 
       <main id="main-content" className="pt-[100px] md:pt-24">
@@ -114,17 +174,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
               />
             </Link>
             <div className="flex gap-4 items-start">
-              {/* Milk Can Icon */}
-              <svg
-                className="mt-1 h-12 w-12 shrink-0 text-slate-400/80"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1">
-                <path d="M7 5h10M6 9h12M8 5v4M16 5v4M6 9l-1.5 13a1 1 0 001 1h13a1 1 0 001-1L18 9" />
-                <path d="M10 2h4a1 1 0 011 1v2H9V3a1 1 0 011-1z" />
-              </svg>
-              <p className="text-sm font-light leading-relaxed text-black">
+              <p className="text-xs font-light leading-relaxed text-black">
                 Beklac Dairy produces fresh, nutritious dairy products through
                 careful milk sourcing, strict quality testing, hygienic
                 processing, and reliable distribution.
@@ -137,7 +187,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
             <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
               QUICK LINKS
             </h4>
-            <ul className="space-y-3 text-sm font-light text-black">
+            <ul className="space-y-3 text-xs font-light text-black">
               {navLinks.map((link) => (
                 <li key={`footer-${link.href}`}>
                   <Link
@@ -155,7 +205,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
             <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
               WHY BEKLAC
             </h4>
-            <ul className="space-y-3 text-sm font-light text-black">
+            <ul className="space-y-3 text-xs font-light text-black">
               <li>Strict hygiene and testing</li>
               <li>Reliable production quality</li>
               <li>Local farmer partnerships</li>
@@ -168,7 +218,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
             <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
               CONTACT
             </h4>
-            <div className="space-y-4 text-sm font-light leading-relaxed text-black">
+            <div className="space-y-4 text-xs font-light leading-relaxed text-black">
               <p className="flex items-start gap-2">
                 {contactContent.officeHint ||
                   "Tulefa, in the green highlands where Oromia and Amhara meet."}
@@ -197,7 +247,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#fbfaf6] text-xs font-bold text-[#081404] shadow-inner">
             N
           </span>
-          <span className="text-sm font-medium text-[#efe6d8] drop-shadow-md">
+          <span className="text-xs font-medium text-[#efe6d8] drop-shadow-md">
             © {new Date().getFullYear()} {companyProfile.name}. All rights
             reserved.
           </span>

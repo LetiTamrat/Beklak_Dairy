@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
 import { SiteShell } from "@/components/site-shell";
@@ -8,6 +11,66 @@ const contactImages = {
 };
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "Product inquiry",
+    message: "",
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setSubmitStatus("idle");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to send message");
+      }
+
+      setSubmitStatus("success");
+      setFormData({
+        name: "",
+        email: "",
+        subject: "Product inquiry",
+        message: "",
+      });
+    } catch (error) {
+      setSubmitStatus("error");
+      setErrorMessage(
+        error instanceof Error ? error.message : "An error occurred",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
   return (
     <SiteShell currentPath="/contact">
       <section className="relative overflow-hidden pb-16 pt-8 md:pb-20">
@@ -43,7 +106,19 @@ export default function ContactPage() {
             <h2 className="font-headline text-3xl font-extrabold text-[var(--color-primary)]">
               Send a Message
             </h2>
-            <form className="mt-7 space-y-5">
+            <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
+              {submitStatus === "success" && (
+                <div className="rounded-xl bg-green-50 p-4 text-sm text-green-800">
+                  ✓ Message sent successfully! We'll get back to you soon.
+                </div>
+              )}
+
+              {submitStatus === "error" && (
+                <div className="rounded-xl bg-red-50 p-4 text-sm text-red-800">
+                  ✗ {errorMessage}
+                </div>
+              )}
+
               <div className="grid gap-5 md:grid-cols-2">
                 <label className="space-y-2 text-sm">
                   <span className="font-label font-medium text-[var(--color-on-surface-variant)]">
@@ -51,8 +126,13 @@ export default function ContactPage() {
                   </span>
                   <input
                     type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
                     placeholder="Your full name"
-                    className="w-full rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 outline-none transition focus:border-[var(--color-primary)]"
+                    required
+                    disabled={isLoading}
+                    className="w-full rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 outline-none transition focus:border-[var(--color-primary)] disabled:opacity-50"
                   />
                 </label>
                 <label className="space-y-2 text-sm">
@@ -61,8 +141,13 @@ export default function ContactPage() {
                   </span>
                   <input
                     type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 outline-none transition focus:border-[var(--color-primary)]"
+                    required
+                    disabled={isLoading}
+                    className="w-full rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 outline-none transition focus:border-[var(--color-primary)] disabled:opacity-50"
                   />
                 </label>
               </div>
@@ -73,8 +158,11 @@ export default function ContactPage() {
                 </span>
                 <div className="relative">
                   <select
-                    defaultValue="Product inquiry"
-                    className="w-full appearance-none rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 pr-12 text-[var(--color-on-surface)] outline-none transition focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10">
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    disabled={isLoading}
+                    className="w-full appearance-none rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 pr-12 text-[var(--color-on-surface)] outline-none transition focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10 disabled:opacity-50">
                     <option value="Product inquiry">Product inquiry</option>
                     <option value="Distribution partnership">
                       Distribution partnership
@@ -105,16 +193,22 @@ export default function ContactPage() {
                   Message
                 </span>
                 <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
                   rows={6}
                   placeholder="Tell us how we can help"
-                  className="w-full rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 outline-none transition focus:border-[var(--color-primary)]"
+                  required
+                  disabled={isLoading}
+                  className="w-full rounded-xl border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-3 outline-none transition focus:border-[var(--color-primary)] disabled:opacity-50"
                 />
               </label>
 
               <button
                 type="submit"
-                className="w-full rounded-full bg-[var(--color-primary)] px-6 py-3.5 font-headline text-sm font-bold uppercase tracking-wide text-white transition hover:scale-[1.01]">
-                Send Message
+                disabled={isLoading}
+                className="w-full rounded-full bg-[var(--color-primary)] px-6 py-3.5 font-headline text-sm font-bold uppercase tracking-wide text-white transition hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed">
+                {isLoading ? "Sending..." : "Send Message"}
               </button>
             </form>
           </section>
