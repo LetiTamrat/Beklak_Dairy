@@ -4,8 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 import { aboutContent } from "@/data/content";
 
 const aboutImages = {
-  hero:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDx6XWgXay8W4rGNDJkys4iQM3X5gY5MkFfrXyhMT9g5C5yVUpWHPn2zqsRbaJymT3lQCxbaVwlah417TFGDCtxe7FGzxpkO_soLnr31zOrMZ7vieMMo4GEo6B9gbWZSmcpwBzNKxSs0tRjwxTRdQNlYzpdtipLtrBqEqpOh-GXilSIch-wSAnDrKvd15jIuZogllbAVIw_1tyXBLhvdAZyn-2fw2Wum2_LVsa8tSgO8ZpKTUS-XuPiV_OGZLV99VUd-d-Dhu4bm0b7",
+  hero: "/Grass Background.jpg",
   story:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuD5SQcLiDSZn_5CHpssZ9ZZRxefpVhQZPBsdxkuopDIx3e_jAQdpqVMoiLbmYUdhXZhFd12OQubUs7jEOG-aKXxPmooDJpxIuGj-mEN6aX2EMF7KjNMMd5Keu0Ih9lIbOiqNjR3FfaCZmInTdo09sgdsW4hxZJmz6IjOZVklSk6ZvGa8Qwle8bLUZiy1pAXfNQgHp9kjZXkAQQYS_kCARP6fq1BPfQh-xakMl3nqdzWoZfJdySvhUz1j-4E_IpCsTEdkZF6VOG9SQ8J",
   mission:
@@ -55,10 +54,9 @@ export default function AboutPage() {
           sizes="100vw"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-surface-container-low)] via-[var(--color-surface-container-low)]/80 to-transparent" />
 
         <div className="relative mx-auto flex w-full max-w-7xl px-6 py-24 md:py-28">
-          <div className="glass-panel max-w-3xl rounded-[2rem] p-8 md:p-12">
+          <div className="max-w-3xl rounded-[2rem] bg-white/70 p-8 md:p-12">
             <p className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-secondary)]">
               About Beklac Dairy
             </p>
@@ -75,20 +73,38 @@ export default function AboutPage() {
       <section className="bg-[var(--color-surface)] py-20">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-12 md:items-center">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl md:col-span-7">
-            <Image src={aboutImages.story} alt="Beklac dairy process" fill className="object-cover" sizes="(max-width: 768px) 100vw, 58vw" />
+            <Image
+              src={aboutImages.story}
+              alt="Beklac dairy process"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 58vw"
+            />
           </div>
 
           <div className="md:col-span-5">
-            <h2 className="font-headline text-4xl font-bold text-[var(--color-primary)]">Our Story</h2>
-            <p className="mt-5 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">{aboutContent.story}</p>
+            <h2 className="font-headline text-4xl font-bold text-[var(--color-primary)]">
+              Our Story
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+              {aboutContent.story}
+            </p>
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="rounded-2xl bg-[var(--color-surface-container-low)] p-4">
-                <p className="font-headline text-3xl font-extrabold text-[var(--color-secondary)]">100%</p>
-                <p className="text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">Quality Focused</p>
+                <p className="font-headline text-3xl font-extrabold text-[var(--color-secondary)]">
+                  100%
+                </p>
+                <p className="text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">
+                  Quality Focused
+                </p>
               </div>
               <div className="rounded-2xl bg-[var(--color-surface-container-low)] p-4">
-                <p className="font-headline text-3xl font-extrabold text-[var(--color-secondary)]">Daily</p>
-                <p className="text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">Fresh Processing</p>
+                <p className="font-headline text-3xl font-extrabold text-[var(--color-secondary)]">
+                  Daily
+                </p>
+                <p className="text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">
+                  Fresh Processing
+                </p>
               </div>
             </div>
           </div>
@@ -97,12 +113,20 @@ export default function AboutPage() {
 
       <section className="bg-[var(--color-surface-container-low)] py-20">
         <div className="mx-auto w-full max-w-7xl px-6">
-          <h2 className="text-center font-headline text-4xl font-extrabold text-[var(--color-primary)] md:text-5xl">What Drives Us</h2>
+          <h2 className="text-center font-headline text-4xl font-extrabold text-[var(--color-primary)] md:text-5xl">
+            What Drives Us
+          </h2>
           <div className="mt-10 grid gap-6 md:grid-cols-4">
             {aboutContent.values.map((value) => (
-              <article key={value.title} className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20">
-                <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">{value.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">{value.body}</p>
+              <article
+                key={value.title}
+                className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20">
+                <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">
+                  {value.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
+                  {value.body}
+                </p>
               </article>
             ))}
           </div>
@@ -113,19 +137,33 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-7xl px-6">
           <div className="grid overflow-hidden rounded-[2.2rem] bg-[var(--color-primary)] shadow-2xl md:grid-cols-5">
             <div className="p-10 text-white md:col-span-3 md:p-14">
-              <p className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">Mission & Vision</p>
-              <h2 className="mt-4 font-headline text-4xl font-extrabold md:text-5xl">Our Mission</h2>
-              <p className="mt-5 text-lg leading-relaxed text-blue-100">{aboutContent.missionPoints[0]}</p>
+              <p className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">
+                Mission & Vision
+              </p>
+              <h2 className="mt-4 font-headline text-4xl font-extrabold md:text-5xl">
+                Our Mission
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-blue-100">
+                {aboutContent.missionPoints[0]}
+              </p>
               <ul className="mt-6 space-y-2 text-sm leading-relaxed text-blue-100">
                 {aboutContent.missionPoints.slice(1).map((point) => (
                   <li key={point}>• {point}</li>
                 ))}
               </ul>
-              <p className="mt-8 rounded-2xl bg-white/10 p-5 text-sm leading-relaxed text-white">{aboutContent.story}</p>
+              <p className="mt-8 rounded-2xl bg-white/10 p-5 text-sm leading-relaxed text-white">
+                {aboutContent.story}
+              </p>
             </div>
 
             <div className="relative min-h-[300px] md:col-span-2 md:min-h-full">
-              <Image src={aboutImages.mission} alt="Beklac leadership portrait" fill className="object-cover" sizes="(max-width: 768px) 100vw, 40vw" />
+              <Image
+                src={aboutImages.mission}
+                alt="Beklac leadership portrait"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 40vw"
+              />
             </div>
           </div>
         </div>
@@ -134,7 +172,9 @@ export default function AboutPage() {
       <section className="bg-[var(--color-surface)] py-20">
         <div className="mx-auto w-full max-w-7xl px-6">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-headline text-4xl font-extrabold text-[var(--color-primary)]">Leadership & Teams</h2>
+            <h2 className="font-headline text-4xl font-extrabold text-[var(--color-primary)]">
+              Leadership & Teams
+            </h2>
             <span className="rounded-full bg-amber-100 px-4 py-2 text-xs font-label font-semibold uppercase tracking-wider text-amber-900">
               Copy review: profile names from design mock
             </span>
@@ -145,15 +185,20 @@ export default function AboutPage() {
               <article
                 key={card.name}
                 className={`group relative overflow-hidden rounded-[2rem] bg-[var(--color-surface-container-low)] ${
-                  index === 0 ? "md:col-span-2 md:row-span-2 md:min-h-[540px]" : "min-h-[260px]"
-                }`}
-              >
+                  index === 0
+                    ? "md:col-span-2 md:row-span-2 md:min-h-[540px]"
+                    : "min-h-[260px]"
+                }`}>
                 <Image
                   src={card.image}
                   alt={card.name}
                   fill
                   className="object-cover transition duration-700 group-hover:scale-110"
-                  sizes={index === 0 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 25vw"}
+                  sizes={
+                    index === 0
+                      ? "(max-width: 768px) 100vw, 50vw"
+                      : "(max-width: 768px) 100vw, 25vw"
+                  }
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent p-6 text-white">
                   <p className="font-headline text-lg font-bold">{card.name}</p>

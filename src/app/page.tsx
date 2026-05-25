@@ -4,127 +4,196 @@ import { SiteShell } from "@/components/site-shell";
 import { homeContent, productsContent } from "@/data/content";
 
 const homeImages = {
-  milkSplash:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuARiXLCY1MF6g067lSM_at76fnOgr7BUEH-_jplin-dyssvW7TpsgSpODFGlYElX3MkeVZAj7jslaEjmWkogVIGsABo4XKeicWXnb4Zif27mfFCx5k8UbmWQBfAw7oFNiNthjV9xSpHM_A4HNEuvL3qXFnZZraX-4JX5Q7Ix_M7AmHCzhyJtK4eUhpBtczBNWazQjbVptJ9UaD5mcUwpm07ldvCzAdwhQpmFz_bffVSu-5YUP-xg1hVSGxNut8uo_efcVbl2zhvqVef",
-  yoghurtBottle: "/Cup PNG.png",
-  cheeseWheel:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuAbIukDvzJ_256h7cvX-TCyN5YshBhbJLbvK1Hhti_DjskywORuzj_hKs7xRsnEZhZkbovXnQBr0zn3jRMvZkIhJd2vbTsNnIZHlNf5W_Uo0sxQEM0inAMtLamgGStVrQzTRDpdkS8Jcuuwy_gvhFHkfT8FECZ50DjDfZJnv4fvbe4KXZEcp0mdG5rxjFgCd32NA98ADGLxlQwRSiwFsNe7btZbuOULxhzoMcVHEEWQOL2nwRZVnvVxWG5JaZpfgfmi70DF7vE9UJyD",
   highlands:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuDUqPLz6sRZVUCCOS0nWA2nb_WHXQXnVyZ8CVmW2nNaSFgTuzjr6cz997HUos0miQorCc_BBBUSLTXyUEaNDIllp-O0RYjhLfyXoetHc53UoRbBhmiVjsmMSzj4oceX12i510bHvJV_3ddnG9keXqkKQrJr_0eAU0QctIG_t91YToA8BhuBzSP_lyJz24dE3T7fZJnFAm1Oc0_FA0z68o_swoE3hpt6WrekG9gBU5UH-5yW0GnhyPPD7w3u5-Q7EDf9hYENu50np-b0",
+
   cheeseDisplay:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCw02i4bAG4L2wsLg_x0u1b76tcBHatVk-6U8ARBwiTLSjK8CA1W7ELBaXIH5McPECDSQaFlmSJ7upiLDy5zztJ_lrQz7Vv31LUzIf8QGl2ojic_-CWre3wVTBsyDd8lVm09VqSfOB2O_QNBI_wAyfmsGKA4UmB2bcGdWp3FHw2177Y1y1SSjjI0uzOkbPOeplHLj_mKmj6gzKILVT-4nTzvF9g08zQSpi5H-2r3XDYBLIeZRDYyFokFZBP0GZKDpWCci6sPJWlt2E4",
+
   yoghurtBowl:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBg60Z_D6HRHPU9Vh4luHNs72EVzEtWW1Mk_ib9BXIpamojJi7KxH1aMBgEtEmGwDFMhQ1xR2TVt8jVVPk36mi8fzeT10ko0OWgQzrf0vZCUY_fgqFph3CO3oFwe349dv42_KSuFOUUn4c2TEyID8KCa352d3Lc4ptG2tQjLLckoDgAT77JYIUmSx0mTjH0fATRPB6e2qhVepORE2kQ0xrkMm4BR3aEASi1iy3Ul9I99WKeRPNBYUHHMltfunZQIlZKQrM3VxDqRKcH",
+
   kebsLogo:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBxziL95quEk-fSuFRJ4Uu4ONHlqXyCXEEc9rUomfFIb_52ajI6iTDM8-qVOE9UJpa9ffuocjy6SeU4pPzMTLMWn-wty8ZTgqaKcaB0tLzqKyIiwkI_22zNE4ch4_AnhZb6j0EWyvZD85R5gU_oWHSslLGl3lHGefXkxO6ciI_bAn2OuHbQpqTvDyNUn2ilgok3m3dRUz9RlhOlXuYTmNzDjYT2bM7imnq6KCIgRgT5Yd5JVRxHoP8AzpeD8Y6_saYmNeTxLQJK32xS",
 };
 
-const qualityMarks = ["Strict Hygiene", "Quality Testing", "Food Safety", "Reliable Distribution"];
+const qualityMarks = [
+  "Strict Hygiene",
+  "Quality Testing",
+  "Food Safety",
+  "Reliable Distribution",
+];
+
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
+      <path
+        d="M4 10h10m0 0-4-4m4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
     <SiteShell currentPath="/">
-      <section className="relative overflow-hidden bg-[var(--color-surface)] py-14 md:py-24">
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-20">
-          <Image
-            src={homeImages.milkSplash}
-            alt="Decorative milk splash texture"
-            fill
-            className="object-contain"
-            sizes="50vw"
-            priority
+      {/* HERO SECTION */}
+      <section className="relative min-h-[92vh] overflow-hidden">
+        {/* VIDEO BACKGROUND */}
+        <div className="absolute inset-0">
+          <video
+            src="/video/cow-video.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero-poster.jpg"
+            aria-hidden="true"
+            className="h-full w-full scale-[1.03] object-cover"></video>
+
+          {/* OVERLAYS */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10" />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-amber-950/30 via-transparent to-transparent" />
+
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 20% 20%, rgba(255,248,220,0.18) 0%, rgba(255,248,220,0.08) 28%, rgba(0,0,0,0) 60%)",
+            }}
           />
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-7xl gap-14 px-6 lg:grid-cols-2 lg:items-center">
-          <div className="space-y-7">
-            <span className="inline-flex items-center rounded-full bg-[var(--color-secondary-container)] px-4 py-2 font-label text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-secondary)]">
+        {/* HERO CONTENT */}
+        <div className="relative mx-auto flex min-h-[92vh] max-w-7xl items-center px-6 py-24">
+          <div className="max-w-3xl">
+            {/* TAG */}
+            <span className="inline-flex items-center rounded-full border border-amber-200/40 bg-white/10 px-5 py-2.5 font-label text-xs font-semibold uppercase tracking-[0.18em] text-amber-100 shadow-lg backdrop-blur-md">
               {homeContent.heroTag}
             </span>
 
-            <h1 className="font-headline text-5xl font-extrabold leading-[1.05] tracking-tight text-[var(--color-primary)] md:text-7xl">
+            {/* TITLE */}
+            <h1 className="mt-7 font-headline text-4xl font-black leading-[0.95] tracking-[-0.035em] text-white sm:text-5xl md:text-7xl xl:text-8xl">
               {homeContent.heroTitle}
             </h1>
 
-            <p className="max-w-xl text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+            {/* SUBTITLE */}
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
               {homeContent.heroSubtitle}
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2">
+            {/* BUTTONS */}
+            <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href="/products"
-                className="rounded-full bg-[var(--color-primary)] px-7 py-3.5 font-headline text-sm font-bold uppercase tracking-wide text-white shadow-xl shadow-blue-900/25 transition hover:scale-[1.02]"
-              >
-                Explore Products
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-7 py-4 font-headline text-sm font-bold uppercase tracking-wide text-white shadow-2xl shadow-blue-950/30 transition-all duration-300 hover:bg-[var(--color-primary-container)]">
+                <span>Explore Products</span>
+                <ArrowIcon />
               </a>
+
               <a
                 href="/about"
-                className="rounded-full bg-white px-7 py-3.5 font-headline text-sm font-bold uppercase tracking-wide text-[var(--color-primary)] ring-1 ring-[var(--color-outline-variant)]/60 transition hover:bg-[var(--color-surface-container-low)]"
-              >
-                Our Story
+                className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-4 font-headline text-sm font-bold uppercase tracking-wide text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20">
+                <span>Our Story</span>
+                <ArrowIcon />
               </a>
             </div>
-          </div>
 
-          <div className="relative min-h-[430px] md:min-h-[520px]">
-            <div className="absolute -right-2 -top-4 h-56 w-56 rounded-full bg-[var(--color-secondary-container)]/50 blur-3xl" />
+            {/* TRUST ITEMS */}
+            <div className="mt-10 flex flex-wrap gap-5 text-sm text-white/85">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-green-400" />
+                <span>Fresh Local Milk</span>
+              </div>
 
-            <div className="absolute right-10 top-5 h-80 w-64 rotate-2 transition duration-500 hover:rotate-6">
-              <Image
-                src={homeImages.yoghurtBottle}
-                alt="Beklac product cup"
-                fill
-                className="object-contain drop-shadow-2xl"
-                sizes="(max-width: 1024px) 50vw, 320px"
-                priority
-              />
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-green-400" />
+                <span>Quality Certified</span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-green-400" />
+                <span>Reliable Distribution</span>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <div className="absolute -bottom-2 left-4 h-72 w-72 -rotate-3 transition duration-500 hover:-rotate-6">
-              <Image
-                src={homeImages.cheeseWheel}
-                alt="Beklac cheese wheels"
-                fill
-                className="object-contain drop-shadow-2xl"
-                sizes="(max-width: 1024px) 55vw, 360px"
-                priority
-              />
+        {/* SCROLL INDICATOR */}
+        <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:flex">
+          <div className="flex flex-col items-center gap-2 text-white/70">
+            <span className="text-xs uppercase tracking-[0.25em]">Scroll</span>
+
+            <div className="flex h-10 w-6 justify-center rounded-full border border-white/30">
+              <div className="mt-2 h-2 w-2 animate-bounce rounded-full bg-white/80" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-[var(--color-surface-container-low)] py-20">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-2 md:items-center">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl">
-            <div className="organic-shape absolute inset-0 bg-[var(--color-secondary)]/10" />
-            <Image
-              src={homeImages.highlands}
-              alt="Highlands landscape where Beklac sources milk"
-              fill
-              className="relative z-10 object-cover"
-              sizes="(max-width: 768px) 100vw, 45vw"
-            />
+      {/* ABOUT SECTION */}
+      <section className="bg-[var(--color-surface-container-low)] py-24">
+        <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
+          {/* IMAGE */}
+          <div className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl">
+              <Image
+                src={homeImages.highlands}
+                alt="Beklac Dairy sourcing farms"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+
+            {/* INSET CORNER CARD */}
+            <div className="absolute bottom-0 right-0 rounded-tl-[120px] rounded-br-[2.5rem] bg-[#eef1d6] pb-6 pt-12 pl-12 pr-6 shadow-[-8px_-8px_16px_rgba(0,0,0,0.05)]">
+              <div className="flex flex-col">
+                <p className="text-xs font-semibold text-[var(--color-primary)]/80">
+                  Daily Production
+                </p>
+
+                <h3 className="mt-1 text-4xl font-black text-[var(--color-primary)] tracking-tight">
+                  100<span className="text-3xl">%</span>
+                </h3>
+
+                <p className="mt-1 text-xs font-medium text-[var(--color-primary)]/80">
+                  Fresh Quality Milk
+                </p>
+              </div>
+            </div>
           </div>
 
+          {/* CONTENT */}
           <div>
             <h2 className="font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
               {homeContent.aboutTitle}
             </h2>
+
             <p className="mt-6 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
               {homeContent.aboutBody}
             </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-4">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {homeContent.pillars.map((pillar) => (
                 <article
                   key={pillar.title}
-                  className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-[var(--color-outline-variant)]/25"
-                >
+                  className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <h3 className="font-headline text-lg font-bold text-[var(--color-primary)]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
+
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
                     {pillar.body}
                   </p>
                 </article>
@@ -134,127 +203,114 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[var(--color-surface)] py-20">
-        <div className="mx-auto w-full max-w-7xl px-6">
-          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      {/* PRODUCTS SECTION */}
+      <section className="bg-[var(--color-surface)] py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <h2 className="font-headline text-4xl font-extrabold text-[var(--color-primary)] md:text-5xl">
                 What We Produce
               </h2>
-              <p className="mt-2 text-[var(--color-on-surface-variant)]">
-                Fresh milk, butter, cream, yogurt, and other milk-based products.
+
+              <p className="mt-3 text-lg text-[var(--color-on-surface-variant)]">
+                Fresh milk, butter, cream, yogurt, and other milk-based
+                products.
               </p>
             </div>
+
             <a
               href="/products"
-              className="font-headline text-sm font-bold uppercase tracking-wide text-[var(--color-primary)] hover:text-[var(--color-secondary)]"
-            >
+              className="font-headline text-sm font-bold uppercase tracking-wide text-[var(--color-primary)] transition hover:text-[var(--color-secondary)]">
               View All Products
             </a>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-4 md:grid-rows-[320px_260px]">
-            <article className="group relative overflow-hidden rounded-[2rem] md:col-span-2 md:row-span-2">
+          <div className="grid auto-rows-[minmax(220px,auto)] gap-6 md:grid-cols-4">
+            {/* LARGE CARD */}
+            <article className="group relative flex flex-col justify-end overflow-hidden rounded-[2rem] md:col-span-2 md:row-span-2">
               <Image
                 src={homeImages.cheeseDisplay}
-                alt="Artisanal cheese assortment"
+                alt="Beklac dairy products"
                 fill
-                className="object-cover transition duration-700 group-hover:scale-110"
+                className="object-cover transition duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent p-7 text-white">
-                <p className="font-label text-xs font-semibold uppercase tracking-[0.16em] text-emerald-200">
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
+
+              <div className="relative z-10 p-8 text-white">
+                <p className="font-label text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300 drop-shadow-sm">
                   Signature Quality
                 </p>
-                <h3 className="mt-2 font-headline text-3xl font-bold">Crafted Dairy Range</h3>
-                <p className="mt-2 max-w-sm text-sm text-white/85">
+
+                <h3 className="mt-2 font-headline text-3xl font-bold drop-shadow-md">
+                  Crafted Dairy Range
+                </h3>
+
+                <p className="mt-3 max-w-sm text-sm text-white/90 drop-shadow-sm">
                   {productsContent.heroSubtitle}
                 </p>
               </div>
             </article>
 
+            {/* YOGHURT CARD */}
             <article className="group relative overflow-hidden rounded-[2rem] md:col-span-2">
+              {/* Background gradient for the PNG to pop nicely against */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#c8e6c9] to-[#7fb285]" />
               <Image
-                src={homeImages.yoghurtBowl}
-                alt="Creamy yogurt bowls"
+                src="/Cup PNG.png"
+                alt="Nutritious Cultured Products"
                 fill
-                className="object-cover transition duration-700 group-hover:scale-110"
-                sizes="(max-width: 768px) 100vw, 45vw"
+                className="object-cover object-center mix-blend-multiply transition duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-secondary)]/85 to-transparent p-7 text-white">
-                <h3 className="font-headline text-2xl font-bold">Nutritious Cultured Products</h3>
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-secondary)]/90 via-transparent to-transparent p-7 text-white flex flex-col justify-end">
+                <h3 className="font-headline text-2xl font-bold drop-shadow-md">
+                  Nutritious Cultured Products
+                </h3>
               </div>
             </article>
 
-            <article className="rounded-[2rem] bg-[var(--color-surface-container-low)] p-6">
-              <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">Cream</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
-                Rich cream for everyday use and food service applications.
-              </p>
-            </article>
-
-            <article className="rounded-[2rem] bg-[var(--color-surface-container)] p-6">
-              <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">Butter</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
-                Cream-based butter crafted for consistency and dependable flavor.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[var(--color-surface-container-highest)] py-20">
-        <div className="mx-auto w-full max-w-7xl px-6 text-center">
-          <h2 className="font-headline text-4xl font-extrabold text-[var(--color-primary)]">
-            Why Customers Trust Beklac
-          </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-[var(--color-on-surface-variant)]">
-            From sourcing and testing to packaging and delivery, our quality standards are built into every product line.
-          </p>
-
-          <div className="mt-10 grid gap-4 rounded-[2rem] bg-white p-8 shadow-sm md:grid-cols-4">
-            {qualityMarks.map((item) => (
-              <div key={item} className="rounded-2xl bg-[var(--color-surface-container-low)] p-5">
-                <p className="font-headline text-lg font-bold text-[var(--color-primary)]">{item}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 flex justify-center">
-            <div className="relative h-16 w-40 opacity-65 transition hover:opacity-100">
-              <Image src={homeImages.kebsLogo} alt="Quality assurance partner logo" fill className="object-contain" sizes="160px" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto mb-14 mt-16 w-full max-w-7xl px-6">
-        <div className="relative overflow-hidden rounded-[2.4rem] bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-container))] p-10 text-white md:p-14">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-          <div className="relative max-w-2xl">
-            <p className="font-label text-xs font-semibold uppercase tracking-[0.16em] text-blue-100">
-              Beklac Updates
-            </p>
-            <h2 className="mt-3 font-headline text-3xl font-extrabold md:text-4xl">
-              Stay informed on product updates and distribution news.
-            </h2>
-            <p className="mt-4 text-blue-100">
-              Subscribe for dairy updates, announcements, and practical insights from the Beklac production team.
-            </p>
-
-            <form className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <input
-                type="email"
-                placeholder="you@example.com"
-                className="w-full rounded-full border border-white/30 bg-white/15 px-5 py-3 text-sm text-white placeholder:text-blue-100/80 focus:border-white focus:outline-none sm:flex-1"
+            {/* SMALL CARDS */}
+            <article className="group relative overflow-hidden rounded-[2rem] transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <Image
+                src="https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=800&auto=format&fit=crop"
+                alt="Fresh Cream Splash"
+                fill
+                className="object-cover transition duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 25vw"
               />
-              <button
-                type="submit"
-                className="rounded-full bg-white px-6 py-3 font-headline text-sm font-bold uppercase tracking-wide text-[var(--color-primary)] transition hover:scale-[1.02]"
-              >
-                Subscribe
-              </button>
-            </form>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-7 transition-opacity duration-300 group-hover:opacity-90">
+                <h3 className="font-headline text-2xl font-bold text-white drop-shadow-md">
+                  Cream
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-white/90 drop-shadow-sm">
+                  Rich cream for everyday use and food service applications.
+                </p>
+              </div>
+            </article>
+
+            <article className="group relative overflow-hidden rounded-[2rem] transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <Image
+                src="https://images.unsplash.com/photo-1589301773099-055a40bb06bb?auto=format&fit=crop&q=80&w=800"
+                alt="Butter block"
+                fill
+                className="object-cover transition duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-7 transition-opacity duration-300 group-hover:opacity-90">
+                <h3 className="font-headline text-2xl font-bold text-white drop-shadow-md">
+                  Butter
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-white/90 drop-shadow-sm">
+                  Cream-based butter crafted for consistency and dependable
+                  flavor.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>

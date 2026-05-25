@@ -17,34 +17,34 @@ function isActivePath(currentPath: string, href: string) {
   return currentPath.startsWith(href);
 }
 
-export function SiteShell({ currentPath, children }: SiteShellProps) {
+export default function SiteShell({ currentPath, children }: SiteShellProps) {
   return (
     <div className="min-h-screen bg-[var(--color-surface)] text-[var(--color-on-surface)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white"
-      >
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white">
         Skip to main content
       </a>
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/40 bg-white/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 md:h-28 md:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 md:h-24 md:px-6">
           <Link
             href="/"
-            className="inline-flex items-center rounded-xl p-1 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40"
-          >
+            className="inline-flex items-center rounded-xl p-1 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40">
             <Image
               src="/Beklak Logo-14.png"
               alt={`${companyProfile.name} logo`}
-              width={368}
-              height={112}
-              className="h-16 w-auto object-contain md:h-24"
-              sizes="(max-width: 768px) 210px, 315px"
+              width={300}
+              height={90}
+              className="h-14 w-auto object-contain md:h-20"
+              sizes="(max-width: 768px) 180px, 260px"
             />
             <span className="sr-only">{companyProfile.name}</span>
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+          <nav
+            className="hidden items-center gap-7 md:flex"
+            aria-label="Primary navigation">
             {navLinks.map((link) => {
               const active = isActivePath(currentPath, link.href);
 
@@ -56,8 +56,7 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
                     active
                       ? "border-b-2 border-[var(--color-primary)] pb-1 text-[var(--color-primary)]"
                       : "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)]"
-                  }`}
-                >
+                  }`}>
                   {link.label}
                 </Link>
               );
@@ -66,16 +65,14 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
 
           <button
             type="button"
-            className="rounded-full bg-[var(--color-primary)] px-5 py-2.5 font-headline text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition hover:scale-[1.02]"
-          >
+            className="rounded-full bg-[var(--color-primary)] px-5 py-2.5 font-headline text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition hover:scale-[1.02]">
             Order Now
           </button>
         </div>
 
         <nav
           className="border-t border-white/60 px-4 py-2 md:hidden"
-          aria-label="Mobile navigation"
-        >
+          aria-label="Mobile navigation">
           <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
             {navLinks.map((link) => {
               const active = isActivePath(currentPath, link.href);
@@ -88,8 +85,7 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
                     active
                       ? "bg-[var(--color-primary)] text-white"
                       : "bg-[var(--color-surface-container-low)] text-[var(--color-on-surface-variant)]"
-                  }`}
-                >
+                  }`}>
                   {link.label}
                 </Link>
               );
@@ -98,36 +94,55 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
         </nav>
       </header>
 
-      <main id="main-content" className="pt-[130px] md:pt-28">
+      <main id="main-content" className="pt-[100px] md:pt-24">
         {children}
       </main>
 
-      <footer className="mt-16 border-t border-slate-200 bg-slate-50/70">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-12 md:grid-cols-4">
-          <div>
+      {/* --- UPDATED CREATIVE GRASS FOOTER --- */}
+      <footer className="relative mt-16 overflow-hidden bg-[#fbfaf6] pt-24 text-[#333333]">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-4">
+          {/* Column 1: Logo & Summary */}
+          <div className="space-y-6">
             <Link href="/" className="inline-flex items-center">
               <Image
                 src="/Beklak Logo-14.png"
                 alt={`${companyProfile.name} logo`}
                 width={340}
                 height={104}
-                className="h-20 w-auto object-contain"
+                className="h-16 w-auto object-contain drop-shadow-sm"
                 sizes="263px"
               />
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
-              {companyProfile.summary}
-            </p>
+            <div className="flex gap-4 items-start">
+              {/* Milk Can Icon */}
+              <svg
+                className="mt-1 h-12 w-12 shrink-0 text-slate-400/80"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1">
+                <path d="M7 5h10M6 9h12M8 5v4M16 5v4M6 9l-1.5 13a1 1 0 001 1h13a1 1 0 001-1L18 9" />
+                <path d="M10 2h4a1 1 0 011 1v2H9V3a1 1 0 011-1z" />
+              </svg>
+              <p className="text-sm font-light leading-relaxed text-black">
+                Beklac Dairy produces fresh, nutritious dairy products through
+                careful milk sourcing, strict quality testing, hygienic
+                processing, and reliable distribution.
+              </p>
+            </div>
           </div>
 
-          <div>
-            <h4 className="font-headline text-sm font-bold uppercase tracking-wider text-[var(--color-primary)]">
-              Quick Links
+          {/* Column 2: Quick Links */}
+          <div className="space-y-5">
+            <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
+              QUICK LINKS
             </h4>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--color-on-surface-variant)]">
+            <ul className="space-y-3 text-sm font-light text-black">
               {navLinks.map((link) => (
                 <li key={`footer-${link.href}`}>
-                  <Link href={link.href} className="transition hover:text-[var(--color-secondary)]">
+                  <Link
+                    href={link.href}
+                    className="transition duration-200 hover:underline underline-offset-4">
                     {link.label}
                   </Link>
                 </li>
@@ -135,11 +150,12 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-headline text-sm font-bold uppercase tracking-wider text-[var(--color-primary)]">
-              Why Beklac
+          {/* Column 3: Why Beklac */}
+          <div className="space-y-5">
+            <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
+              WHY BEKLAC
             </h4>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--color-on-surface-variant)]">
+            <ul className="space-y-3 text-sm font-light text-black">
               <li>Strict hygiene and testing</li>
               <li>Reliable production quality</li>
               <li>Local farmer partnerships</li>
@@ -147,24 +163,49 @@ export function SiteShell({ currentPath, children }: SiteShellProps) {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-headline text-sm font-bold uppercase tracking-wider text-[var(--color-primary)]">
-              Contact
+          {/* Column 4: Contact */}
+          <div className="space-y-5">
+            <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
+              CONTACT
             </h4>
-            <address className="mt-4 not-italic text-sm leading-7 text-[var(--color-on-surface-variant)]">
-              {contactContent.officeHint}
-              <br />
-              {contactContent.email}
-              <br />
-              {contactContent.phone}
-            </address>
+            <div className="space-y-4 text-sm font-light leading-relaxed text-black">
+              <p className="flex items-start gap-2">
+                {contactContent.officeHint ||
+                  "Tulefa, in the green highlands where Oromia and Amhara meet."}
+              </p>
+              <p className="">{contactContent.email}</p>
+              <p className="">{contactContent.phone}</p>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-slate-200 py-5 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} {companyProfile.name}. All rights reserved.
+        {/* --- The Grass Layer --- */}
+        <div className="pointer-events-none absolute bottom-0 left-0 z-20 h-56 w-full">
+          {/* Use Next.js Image for optimization; container provides height for `fill`. */}
+          <Image
+            src="/Asset 1@3x.png"
+            alt="Green grass field"
+            fill
+            className="object-cover object-bottom drop-shadow-[0_-5px_15px_rgba(0,0,0,0.1)]"
+            aria-hidden
+            priority
+          />
+        </div>
+
+        {/* Copyright overlay on the grass */}
+        <div className="absolute bottom-6 left-0 z-40 flex w-full items-center justify-center gap-4">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#fbfaf6] text-xs font-bold text-[#081404] shadow-inner">
+            N
+          </span>
+          <span className="text-sm font-medium text-[#efe6d8] drop-shadow-md">
+            © {new Date().getFullYear()} {companyProfile.name}. All rights
+            reserved.
+          </span>
         </div>
       </footer>
     </div>
   );
 }
+
+// Also provide a named export so imports like `import { SiteShell } from "@/components/site-shell"` work
+export { SiteShell };
