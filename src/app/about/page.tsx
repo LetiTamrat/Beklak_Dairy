@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 import { aboutContent } from "@/data/content";
 
 const aboutImages = {
-  hero: "/Grass Background.jpg",
+  hero: "/image3.jpg",
   story:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuD5SQcLiDSZn_5CHpssZ9ZZRxefpVhQZPBsdxkuopDIx3e_jAQdpqVMoiLbmYUdhXZhFd12OQubUs7jEOG-aKXxPmooDJpxIuGj-mEN6aX2EMF7KjNMMd5Keu0Ih9lIbOiqNjR3FfaCZmInTdo09sgdsW4hxZJmz6IjOZVklSk6ZvGa8Qwle8bLUZiy1pAXfNQgHp9kjZXkAQQYS_kCARP6fq1BPfQh-xakMl3nqdzWoZfJdySvhUz1j-4E_IpCsTEdkZF6VOG9SQ8J",
   mission:
@@ -19,29 +19,6 @@ const aboutImages = {
     "https://lh3.googleusercontent.com/aida-public/AB6AXuA6vI4Q0FaW-wezEM9fKOgmwDCiG9lcmAPH1CNSzkTq8xylqirfQN6U9yG8NrNxGFhiGhTD_B8msmGQW6UYD1pJR3W6XKVpHL7OB2G4YYem8mBcAIn4bS0yKuM5Y0QQtLhIxJub-iHIcjpZjqDe8V-pbRT0tsXijqRE-j2SETLqfU_aai8mc-6mV4H2i1OiEK4Pgv6XD5N9-NgggD0FOXhdBVSUddx3XglJBoiUBgqoEokVWzPNhDPZpk_nkInA21pcJRVQn4voW5Py",
 };
 
-const leadershipCards = [
-  {
-    name: "Leadership Profile A",
-    role: "Operations Leadership",
-    image: aboutImages.teamLead,
-  },
-  {
-    name: "Leadership Profile B",
-    role: "Quality & Food Safety",
-    image: aboutImages.teamA,
-  },
-  {
-    name: "Leadership Profile C",
-    role: "Supply Chain",
-    image: aboutImages.teamB,
-  },
-  {
-    name: "Leadership Profile D",
-    role: "Sustainability",
-    image: aboutImages.teamC,
-  },
-];
-
 export default function AboutPage() {
   return (
     <SiteShell currentPath="/about">
@@ -54,6 +31,7 @@ export default function AboutPage() {
           sizes="100vw"
           priority
         />
+        <div className="absolute inset-0 bg-black/20" />
 
         <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 min-h-[620px]">
           <div className="max-w-3xl">
@@ -113,7 +91,7 @@ export default function AboutPage() {
 
       <section className="relative py-20">
         <Image
-          src={aboutImages.hero}
+          src="/Grass Background.jpg"
           alt="Grass background"
           fill
           className="object-cover"

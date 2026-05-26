@@ -10,6 +10,7 @@ import { companyProfile, contactContent, navLinks } from "@/data/content";
 type SiteShellProps = {
   currentPath: string;
   children: ReactNode;
+  forceDarkNavText?: boolean;
 };
 
 function isActivePath(currentPath: string, href: string) {
@@ -24,10 +25,12 @@ function MobileMenu({
   navLinks,
   currentPath,
   headerActive,
+  forceDarkNavText,
 }: {
   navLinks: { href: string; label: string }[];
   currentPath: string;
   headerActive: boolean;
+  forceDarkNavText: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -42,7 +45,7 @@ function MobileMenu({
         <svg
           className={`h-6 w-6 transition-colors duration-200 ${
             // If the menu is open, we generally want a dark icon. If not, base it on scroll state.
-            open || headerActive
+            open || headerActive || forceDarkNavText
               ? "text-[var(--color-on-surface)]"
               : "text-white"
           }`}
@@ -101,7 +104,11 @@ function MobileMenu({
   );
 }
 
-export default function SiteShell({ currentPath, children }: SiteShellProps) {
+export default function SiteShell({
+  currentPath,
+  children,
+  forceDarkNavText = false,
+}: SiteShellProps) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -114,6 +121,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
   }, []);
 
   const headerActive = isScrolled || currentPath === "/contact";
+  const navTextDark = headerActive || forceDarkNavText;
 
   return (
     <div className="min-h-screen bg-[var(--color-surface)] text-[var(--color-on-surface)]">
@@ -148,12 +156,13 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
               {navLinks.map((link) => {
                 const active = isActivePath(currentPath, link.href);
 
-                const activeClasses =
-                  "text-[var(--color-primary)] border-b-2 border-[var(--color-primary)] pb-1";
+                const activeClasses = navTextDark
+                  ? "text-[var(--color-on-surface)] border-b-2 border-[var(--color-primary)] pb-1"
+                  : "text-white border-b-2 border-[var(--color-primary)] pb-1";
 
-                const inactiveClasses = headerActive
-                  ? "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1"
-                  : "text-white/80 hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1";
+                const inactiveClasses = navTextDark
+                  ? "text-[var(--color-on-surface)] hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1"
+                  : "text-white/80 hover:text-white hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1";
 
                 return (
                   <Link
@@ -183,6 +192,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
               navLinks={navLinks}
               currentPath={currentPath}
               headerActive={headerActive}
+              forceDarkNavText={forceDarkNavText}
             />
           </div>
         </div>
@@ -192,17 +202,17 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
 
       {/* --- UPDATED CREATIVE GRASS FOOTER --- */}
       <footer className="relative mt-16 overflow-hidden bg-[#fbfaf6] pt-24 text-[#333333]">
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-4">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-[1.15fr_0.65fr_2fr] md:items-start">
           {/* Column 1: Logo & Summary */}
-          <div className="space-y-6">
-            <Link href="/" className="inline-flex items-center">
+          <div className="max-w-[230px] space-y-6">
+            <Link href="/" className="inline-flex items-start">
               <Image
                 src="/Beklak Logo-14.png"
                 alt={`${companyProfile.name} logo`}
-                width={340}
-                height={104}
-                className="h-20 w-auto object-contain drop-shadow-sm md:h-24"
-                sizes="263px"
+                width={260}
+                height={80}
+                className="h-20 w-auto object-contain drop-shadow-sm mt-6 md:h-20"
+                sizes="220px"
               />
             </Link>
             <div className="flex gap-4 items-start">
@@ -215,7 +225,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="space-y-4 md:ml-8">
+          <div className="space-y-4 md:pt-8">
             <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
               QUICK LINKS
             </h4>
@@ -232,31 +242,32 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
             </ul>
           </div>
 
-          {/* Column 3: Why Beklac */}
-          <div className="space-y-4">
-            <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
-              WHY BEKLAC
-            </h4>
-            <ul className="space-y-3 text-[11px] font-light text-black">
-              <li>Strict hygiene and testing</li>
-              <li>Reliable production quality</li>
-              <li>Local farmer partnerships</li>
-              <li>Sustainable growth mindset</li>
-            </ul>
-          </div>
+          {/* Column 3: Why Beklac + Contact */}
+          <div className="grid gap-8 md:grid-cols-2 md:gap-12 md:pt-8">
+            <div className="space-y-4">
+              <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
+                WHY BEKLAC
+              </h4>
+              <ul className="space-y-3 text-[11px] font-light text-black">
+                <li>Strict hygiene and testing</li>
+                <li>Reliable production quality</li>
+                <li>Local farmer partnerships</li>
+                <li>Sustainable growth mindset</li>
+              </ul>
+            </div>
 
-          {/* Column 4: Contact */}
-          <div className="space-y-4">
-            <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
-              CONTACT
-            </h4>
-            <div className="space-y-3 text-[11px] font-light leading-relaxed text-black">
-              <p>
-                {contactContent.officeHint ||
-                  "Tulefa, in the green highlands where Oromia and Amhara meet."}
-              </p>
-              <p>{contactContent.email}</p>
-              <p>{contactContent.phone}</p>
+            <div className="space-y-4">
+              <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
+                CONTACT
+              </h4>
+              <div className="space-y-3 text-[11px] font-light leading-relaxed text-black">
+                <p>
+                  {contactContent.officeHint ||
+                    "Tulefa, in the green highlands where Oromia and Amhara meet."}
+                </p>
+                <p>{contactContent.email}</p>
+                <p>{contactContent.phone}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -271,6 +282,8 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
             className="object-cover object-bottom drop-shadow-[0_-5px_15px_rgba(0,0,0,0.1)]"
             aria-hidden
             priority
+            sizes="100vw"
+            quality={90}
           />
         </div>
 

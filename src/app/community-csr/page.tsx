@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 import { communityContent } from "@/data/content";
 
 const communityImages = {
-  hero: "/Grass Background.jpg",
+  hero: "/image2.jpg",
   farmer:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCL6cZiOIXdIlyhZrBUitq5wsOazpLhSrNOgbhL5DHrcMz3i-Fp4r77bKH74rxmxbvyxNEL9vT9w0OgZmhm-gKg9-FQkhfJH2UU9vOQIalWC3kcVk_a-pCTFu0UbXbg4M6n6IL0oamzPc5-eXGVjwkLnMfD3CFvYDYVUHvNxJoWX511lC-keH7DxRqxUROB5MM2piBGpz6BvQTJhkoPzb5mQwDqKJQzQeAkWdin4EI4lRBFj9XScMsajw6Vp9ixCVVO2-sODC0NPuy_",
   children:
@@ -24,6 +24,7 @@ export default function CommunityCSRPage() {
           sizes="100vw"
           priority
         />
+        <div className="absolute inset-0 bg-black/20" />
 
         <div className="relative mx-auto w-full max-w-7xl px-6 py-24 md:py-28">
           <div className="max-w-3xl rounded-[2rem] p-8 md:p-12">

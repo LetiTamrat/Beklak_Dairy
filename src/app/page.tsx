@@ -1,3 +1,6 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import { SiteShell } from "@/components/site-shell";
@@ -43,24 +46,114 @@ function ArrowIcon() {
 }
 
 export default function HomePage() {
+  const [activeHeroVideo, setActiveHeroVideo] = useState<1 | 2>(1);
+  const [isHeroTransitioning, setIsHeroTransitioning] = useState(false);
+  const [heroDisplayDurationMs, setHeroDisplayDurationMs] = useState(8000);
+  const firstHeroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const secondHeroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const heroTransitionTimeoutRef = useRef<number | null>(null);
+  const heroCycleTimeoutRef = useRef<number | null>(null);
+
+  const clearHeroTimeout = (timeoutRef: { current: number | null }) => {
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  };
+
+  const startHeroTransition = useCallback((nextVideo: 1 | 2) => {
+    clearHeroTimeout(heroTransitionTimeoutRef);
+    setIsHeroTransitioning(true);
+
+    heroTransitionTimeoutRef.current = window.setTimeout(() => {
+      setActiveHeroVideo(nextVideo);
+      setIsHeroTransitioning(false);
+      heroTransitionTimeoutRef.current = null;
+    }, 950);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      clearHeroTimeout(heroTransitionTimeoutRef);
+      clearHeroTimeout(heroCycleTimeoutRef);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (activeHeroVideo !== 2) {
+      clearHeroTimeout(heroCycleTimeoutRef);
+      return;
+    }
+
+    clearHeroTimeout(heroCycleTimeoutRef);
+    heroCycleTimeoutRef.current = window.setTimeout(() => {
+      startHeroTransition(1);
+      heroCycleTimeoutRef.current = null;
+    }, heroDisplayDurationMs);
+
+    return () => clearHeroTimeout(heroCycleTimeoutRef);
+  }, [activeHeroVideo, heroDisplayDurationMs, startHeroTransition]);
+
+  useEffect(() => {
+    const activeVideo =
+      activeHeroVideo === 1
+        ? firstHeroVideoRef.current
+        : secondHeroVideoRef.current;
+    const inactiveVideo =
+      activeHeroVideo === 1
+        ? secondHeroVideoRef.current
+        : firstHeroVideoRef.current;
+
+    if (inactiveVideo) {
+      inactiveVideo.pause();
+    }
+
+    if (activeVideo) {
+      activeVideo.currentTime = 0;
+      void activeVideo.play().catch(() => {
+        // Browsers can briefly block autoplay during the handoff.
+      });
+    }
+  }, [activeHeroVideo]);
+
   return (
-    <SiteShell currentPath="/">
+    <SiteShell currentPath="/" forceDarkNavText={activeHeroVideo === 2}>
       {/* HERO SECTION */}
       <section className="relative min-h-[92vh] overflow-hidden">
         {/* VIDEO BACKGROUND */}
         <div className="absolute inset-0">
           <video
+            ref={firstHeroVideoRef}
             src="/video/cow-video.mp4"
-            autoPlay
+            autoPlay={activeHeroVideo === 1}
             muted
-            loop
             playsInline
             preload="metadata"
             poster="/images/hero-poster.jpg"
             aria-hidden="true"
-            className="h-full w-full scale-[1.03] object-cover"></video>
+            onLoadedMetadata={() => {
+              const heroDurationSeconds = firstHeroVideoRef.current?.duration;
 
-          {/* Overlays removed to show video clearly */}
+              if (heroDurationSeconds && Number.isFinite(heroDurationSeconds)) {
+                setHeroDisplayDurationMs(
+                  Math.round(heroDurationSeconds * 1000),
+                );
+              }
+            }}
+            onEnded={() => startHeroTransition(2)}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${activeHeroVideo === 1 ? (isHeroTransitioning ? "opacity-70 scale-[1.07] blur-[1px]" : "opacity-100 scale-[1.03]") : "opacity-0 scale-[1.08]"}`}
+          />
+
+          <video
+            ref={secondHeroVideoRef}
+            src="/video/cow-video2.mov"
+            autoPlay={activeHeroVideo === 2}
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${activeHeroVideo === 2 ? (isHeroTransitioning ? "opacity-70 scale-[1.07] blur-[1px]" : "opacity-100 scale-[1.09] blur-0") : "opacity-0 scale-[1.01]"}`}
+          />
         </div>
 
         {/* HERO CONTENT */}
@@ -92,6 +185,15 @@ export default function HomePage() {
                 <ArrowIcon />
               </a>
             </div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-white/85">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em]">
+            Scroll
+          </span>
+          <div className="flex h-12 w-7 items-start justify-center rounded-full border border-white/60 pt-2">
+            <span className="h-2 w-2 animate-bounce rounded-full bg-white" />
           </div>
         </div>
       </section>
@@ -162,15 +264,15 @@ export default function HomePage() {
       <section className="bg-[var(--color-surface)] py-28 relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-6">
           {/* CLEAN TWO-COLUMN LAYOUT */}
-          <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
+          <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-start">
             {/* LEFT: PRODUCT IMAGE */}
-            <div className="relative flex h-full min-h-[420px] w-full items-center justify-center">
-              <div className="absolute inset-0 bg-green-50/50 rounded-full blur-3xl scale-125 -z-10 mix-blend-multiply" />
+            <div className="relative mx-auto flex h-full min-h-[620px] w-full max-w-[380px] items-start justify-center self-start justify-self-center -mt-4 md:-mt-8 md:max-w-[380px]">
+              <div className="absolute inset-0 -z-10 rounded-full bg-green-50/50 blur-3xl scale-125 mix-blend-multiply" />
               <Image
                 src="/Cup PNG.png"
                 alt="Nutritious Cultured Products"
                 fill
-                className="object-contain object-center scale-[1.05] drop-shadow-2xl animate-float"
+                className="object-contain object-center scale-[1.18] drop-shadow-2xl animate-float"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>

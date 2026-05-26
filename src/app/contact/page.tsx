@@ -7,7 +7,7 @@ import { SiteShell } from "@/components/site-shell";
 import { contactContent } from "@/data/content";
 
 const contactImages = {
-  hero: "/cow-phone.png", // Added placeholder for the cow holding a phone image
+  hero: "/SVG-01.svg",
 };
 
 export default function ContactPage() {
@@ -84,12 +84,12 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="relative min-h-[340px] overflow-hidden rounded-[2rem] shadow-2xl md:min-h-[420px]">
+          <div className="relative min-h-[340px] md:min-h-[420px] flex items-center justify-center">
             <Image
               src={contactImages.hero}
-              alt="Cow holding a phone"
+              alt="Contact illustration"
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(max-width: 768px) 100vw, 50vw"
               priority
             />

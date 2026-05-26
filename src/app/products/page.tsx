@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 import { productsContent } from "@/data/content";
 
 const productsImages = {
-  hero: "/Grass Background.jpg",
+  hero: "/image5.jpg",
   featuredCheese:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCrkd44vUVvWfcgd5Cx1FL1A0GK8vYksX3430BQWzXVVhCZOeKNSJZ4z3z0RLGy2DFSTdbFTA6I0xz2cWVh7NPvw7h7SY9ViCSkliUDfpa3kvcMpi5L_nFTka_pH01W2UEBo8PX4QwPepSgMWXnjZZVaNDakFpsoykRz28LfiHaWlzULWTZY7wi6yG58oCLMC1Nc6PM3vwcLxwLFyIQMefsl9OzYYM7lQSAV8PEAVapWL6jrO5XWJ_ad2hCyo4cEhILAXXb2D3cI1p0",
   butter: "/Cup PNG.png",
@@ -16,19 +16,15 @@ export default function ProductsPage() {
     <SiteShell currentPath="/products">
       {/* HERO SECTION */}
       <section className="relative min-h-[580px] overflow-hidden">
-        {/* VIDEO BACKGROUND */}
-        <div className="absolute inset-0">
-          <video
-            src="/video/cow-video.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/images/hero-poster.jpg"
-            aria-hidden="true"
-            className="h-full w-full scale-[1.03] object-cover"></video>
-        </div>
+        <Image
+          src={productsImages.hero}
+          alt="Beklac dairy cattle landscape"
+          fill
+          className="object-cover"
+          sizes="100vw"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/30" />
 
         {/* HERO CONTENT */}
         <div className="relative mx-auto flex min-h-[580px] w-full max-w-7xl items-center px-6 py-20 md:py-28">
@@ -48,13 +44,13 @@ export default function ProductsPage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
             {/* LEFT: PRODUCT IMAGE */}
-            <div className="relative flex h-full min-h-[420px] w-full items-center justify-center">
-              <div className="absolute inset-0 bg-green-50/50 rounded-full blur-3xl scale-125 -z-10 mix-blend-multiply" />
+            <div className="relative mx-auto flex h-full min-h-[620px] w-full max-w-[380px] items-start justify-center self-start justify-self-center -mt-4 md:-mt-8 md:max-w-[380px]">
+              <div className="absolute inset-0 -z-10 rounded-full bg-green-50/50 blur-3xl scale-125 mix-blend-multiply" />
               <Image
                 src="/Cup PNG.png"
                 alt="Nutritious Cultured Products"
                 fill
-                className="object-contain object-center scale-[1.05] drop-shadow-2xl animate-float"
+                className="object-contain object-center scale-[1.18] drop-shadow-2xl animate-float"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
