@@ -24,17 +24,13 @@ export default function CommunityCSRPage() {
           sizes="100vw"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-surface)] via-[var(--color-surface)]/75 to-transparent" />
 
         <div className="relative mx-auto w-full max-w-7xl px-6 py-24 md:py-28">
-          <div className="glass-panel max-w-3xl rounded-[2rem] p-8 md:p-12">
-            <span className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-secondary)]">
-              Community & CSR
-            </span>
-            <h1 className="mt-4 font-headline text-5xl font-extrabold leading-[1.05] text-[var(--color-primary)] md:text-7xl">
+          <div className="max-w-3xl rounded-[2rem] p-8 md:p-12">
+            <h1 className="font-headline text-5xl font-extrabold leading-[1.05] text-white md:text-7xl">
               {communityContent.heroTitle}
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+            <p className="mt-6 text-lg leading-relaxed text-white/90">
               {communityContent.heroSubtitle}
             </p>
           </div>
@@ -143,55 +139,6 @@ export default function CommunityCSRPage() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-[var(--color-surface)] py-20">
-        <div className="mx-auto grid w-full max-w-7xl gap-14 px-6 md:grid-cols-2 md:items-center">
-          <div className="relative overflow-hidden rounded-[2rem] shadow-xl md:min-h-[420px]">
-            <Image
-              src={communityImages.children}
-              alt="Community wellbeing program visual"
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 45vw"
-            />
-          </div>
-
-          <div>
-            <p className="font-label text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-tertiary)]">
-              Community Wellbeing
-            </p>
-            <h2 className="mt-3 font-headline text-4xl font-extrabold text-[var(--color-primary)] md:text-5xl">
-              Nutrition, Access, and Community Impact
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
-              By delivering safe and nutritious dairy products consistently,
-              Beklac contributes to healthier households while creating stable
-              value across the local dairy economy.
-            </p>
-            <p className="mt-5 rounded-2xl bg-[var(--color-surface-container-low)] p-5 text-sm text-[var(--color-on-surface-variant)]">
-              Some campaign labels and program names in the visual design were
-              mock content and should be finalized during copy review.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-6 py-16">
-        <div className="rounded-[2.2rem] bg-[var(--color-surface-container-low)] p-10 text-center md:p-14">
-          <h2 className="font-headline text-4xl font-extrabold text-[var(--color-primary)]">
-            Work with Beklac on Community Initiatives
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-[var(--color-on-surface-variant)]">
-            Reach out for partnership conversations related to supply-chain
-            collaboration, responsible production, and local impact programs.
-          </p>
-          <a
-            href="/contact"
-            className="mt-7 inline-flex rounded-full bg-[var(--color-primary)] px-7 py-3.5 font-headline text-sm font-bold uppercase tracking-wide text-white transition hover:scale-[1.02]">
-            Contact Community Team
-          </a>
         </div>
       </section>
     </SiteShell>

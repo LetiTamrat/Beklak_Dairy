@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 
 import { companyProfile, contactContent, navLinks } from "@/data/content";
@@ -23,9 +23,11 @@ function isActivePath(currentPath: string, href: string) {
 function MobileMenu({
   navLinks,
   currentPath,
+  headerActive,
 }: {
   navLinks: { href: string; label: string }[];
   currentPath: string;
+  headerActive: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -36,9 +38,14 @@ function MobileMenu({
         onClick={() => setOpen((s) => !s)}
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="md:hidden inline-flex items-center justify-center rounded-lg p-2 hover:bg-white/10">
+        className="md:hidden inline-flex items-center justify-center rounded-lg p-2 hover:bg-black/10">
         <svg
-          className="h-6 w-6 text-[var(--color-on-surface)]"
+          className={`h-6 w-6 transition-colors duration-200 ${
+            // If the menu is open, we generally want a dark icon. If not, base it on scroll state.
+            open || headerActive
+              ? "text-[var(--color-on-surface)]"
+              : "text-white"
+          }`}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor">
@@ -95,6 +102,19 @@ function MobileMenu({
 }
 
 export default function SiteShell({ currentPath, children }: SiteShellProps) {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const headerActive = isScrolled || currentPath === "/contact";
+
   return (
     <div className="min-h-screen bg-[var(--color-surface)] text-[var(--color-on-surface)]">
       <a
@@ -103,8 +123,9 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
         Skip to main content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/40 bg-white/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 md:h-24 md:px-6">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerActive ? "border-b border-[var(--color-outline-variant)]/20 bg-white/90 backdrop-blur-xl shadow-sm" : "bg-transparent"}`}>
+        <div className="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between px-5 md:h-24 md:px-8 lg:px-12">
           <Link
             href="/"
             className="inline-flex items-center rounded-xl p-1 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40">
@@ -120,21 +141,26 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
           </Link>
 
           {/* Right side: nav + actions */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 md:gap-8 lg:gap-12">
             <nav
               className="hidden md:flex items-center gap-6"
               aria-label="Primary navigation">
               {navLinks.map((link) => {
                 const active = isActivePath(currentPath, link.href);
 
+                const activeClasses =
+                  "text-[var(--color-primary)] border-b-2 border-[var(--color-primary)] pb-1";
+
+                const inactiveClasses = headerActive
+                  ? "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1"
+                  : "text-white/80 hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1";
+
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     className={`font-headline text-sm font-semibold tracking-tight px-2 py-1 transition-colors duration-200 ${
-                      active
-                        ? "text-[var(--color-primary)] border-b-2 border-[var(--color-primary)] pb-1"
-                        : "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1"
+                      active ? activeClasses : inactiveClasses
                     }`}>
                     {link.label}
                   </Link>
@@ -144,19 +170,25 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
 
             <button
               type="button"
-              className="hidden md:inline-flex rounded-full bg-[var(--color-primary)] px-5 py-2.5 font-headline text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition hover:scale-[1.02]">
+              className={`hidden md:inline-flex rounded-full px-5 py-2.5 font-headline text-sm font-bold shadow-lg transition hover:scale-[1.02] ${
+                headerActive
+                  ? "bg-[var(--color-primary)] text-white shadow-blue-900/20"
+                  : "bg-white text-[var(--color-primary)] shadow-black/10 hover:bg-white/90"
+              }`}>
               Order Now
             </button>
 
             {/* Mobile hamburger */}
-            <MobileMenu navLinks={navLinks} currentPath={currentPath} />
+            <MobileMenu
+              navLinks={navLinks}
+              currentPath={currentPath}
+              headerActive={headerActive}
+            />
           </div>
         </div>
       </header>
 
-      <main id="main-content" className="pt-[100px] md:pt-24">
-        {children}
-      </main>
+      <main id="main-content">{children}</main>
 
       {/* --- UPDATED CREATIVE GRASS FOOTER --- */}
       <footer className="relative mt-16 overflow-hidden bg-[#fbfaf6] pt-24 text-[#333333]">
@@ -169,7 +201,7 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
                 alt={`${companyProfile.name} logo`}
                 width={340}
                 height={104}
-                className="h-16 w-auto object-contain drop-shadow-sm"
+                className="h-20 w-auto object-contain drop-shadow-sm md:h-24"
                 sizes="263px"
               />
             </Link>
@@ -183,11 +215,11 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="space-y-5">
-            <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
+          <div className="space-y-4 md:ml-8">
+            <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
               QUICK LINKS
             </h4>
-            <ul className="space-y-3 text-xs font-light text-black">
+            <ul className="space-y-3 text-[11px] font-light text-black">
               {navLinks.map((link) => (
                 <li key={`footer-${link.href}`}>
                   <Link
@@ -201,11 +233,11 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
           </div>
 
           {/* Column 3: Why Beklac */}
-          <div className="space-y-5">
-            <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
+          <div className="space-y-4">
+            <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
               WHY BEKLAC
             </h4>
-            <ul className="space-y-3 text-xs font-light text-black">
+            <ul className="space-y-3 text-[11px] font-light text-black">
               <li>Strict hygiene and testing</li>
               <li>Reliable production quality</li>
               <li>Local farmer partnerships</li>
@@ -214,17 +246,17 @@ export default function SiteShell({ currentPath, children }: SiteShellProps) {
           </div>
 
           {/* Column 4: Contact */}
-          <div className="space-y-5">
-            <h4 className="font-headline text-lg font-bold tracking-wide text-[var(--color-primary)]">
+          <div className="space-y-4">
+            <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
               CONTACT
             </h4>
-            <div className="space-y-4 text-xs font-light leading-relaxed text-black">
-              <p className="flex items-start gap-2">
+            <div className="space-y-3 text-[11px] font-light leading-relaxed text-black">
+              <p>
                 {contactContent.officeHint ||
                   "Tulefa, in the green highlands where Oromia and Amhara meet."}
               </p>
-              <p className="">{contactContent.email}</p>
-              <p className="">{contactContent.phone}</p>
+              <p>{contactContent.email}</p>
+              <p>{contactContent.phone}</p>
             </div>
           </div>
         </div>

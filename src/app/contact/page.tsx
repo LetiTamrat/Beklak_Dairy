@@ -7,7 +7,7 @@ import { SiteShell } from "@/components/site-shell";
 import { contactContent } from "@/data/content";
 
 const contactImages = {
-  hero: "/Car-Branding.png",
+  hero: "/cow-phone.png", // Added placeholder for the cow holding a phone image
 };
 
 export default function ContactPage() {
@@ -73,13 +73,10 @@ export default function ContactPage() {
   };
   return (
     <SiteShell currentPath="/contact">
-      <section className="relative overflow-hidden pb-16 pt-8 md:pb-20">
+      <section className="relative overflow-hidden pb-16 pt-28 md:pt-40 md:pb-20">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-2 md:items-center">
           <div>
-            <span className="inline-flex rounded-full bg-[var(--color-secondary-container)]/40 px-4 py-2 font-label text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-secondary)]">
-              Contact Beklac
-            </span>
-            <h1 className="mt-4 font-headline text-5xl font-extrabold leading-[1.06] text-[var(--color-primary)] md:text-7xl">
+            <h1 className="font-headline text-5xl font-extrabold leading-[1.06] text-[var(--color-primary)] md:text-7xl">
               {contactContent.heroTitle}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
@@ -90,7 +87,7 @@ export default function ContactPage() {
           <div className="relative min-h-[340px] overflow-hidden rounded-[2rem] shadow-2xl md:min-h-[420px]">
             <Image
               src={contactImages.hero}
-              alt="Beklac contact hero landscape"
+              alt="Cow holding a phone"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -213,8 +210,8 @@ export default function ContactPage() {
             </form>
           </section>
 
-          <aside className="space-y-7 md:col-span-5">
-            <article className="rounded-[2rem] bg-[var(--color-surface-container-low)] p-7">
+          <aside className="flex h-full flex-col gap-8 md:col-span-5">
+            <article className="flex flex-1 flex-col justify-center rounded-[2rem] bg-[var(--color-surface-container-low)] p-7">
               <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">
                 Our Office Region
               </h3>
@@ -230,42 +227,31 @@ export default function ContactPage() {
                   Phone: <strong>{contactContent.phone}</strong>
                 </p>
               </div>
-
-              <p className="mt-4 rounded-xl bg-amber-100 px-4 py-3 text-xs font-label font-semibold uppercase tracking-wide text-amber-900">
-                Contact details are placeholders pending final approved
-                directory.
-              </p>
             </article>
 
-            <article className="rounded-[2rem] bg-[var(--color-primary)] p-7 text-white">
-              <h3 className="font-headline text-2xl font-bold">
+            <article className="flex flex-1 flex-col justify-center rounded-[2rem] bg-[var(--color-primary)] p-7 text-center text-white shadow-lg">
+              <h3 className="font-headline text-3xl font-bold">
                 Follow Beklac Updates
               </h3>
-              <p className="mt-3 text-sm text-blue-100">
-                Website content recommends linking social channels for news and
-                announcements.
+              <p className="mt-6 font-headline text-2xl font-bold text-white/90">
+                Coming Soon
               </p>
-              <div className="mt-6 flex flex-wrap gap-3 text-sm">
-                {[
-                  "Facebook (placeholder)",
-                  "X / Twitter (placeholder)",
-                  "LinkedIn (placeholder)",
-                ].map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-white/30 px-4 py-2">
-                    {item}
-                  </span>
-                ))}
-              </div>
             </article>
           </aside>
         </div>
       </section>
 
-      <section className="bg-[var(--color-surface-container-low)] py-16">
-        <div className="mx-auto w-full max-w-7xl px-6">
-          <h2 className="text-center font-headline text-4xl font-extrabold text-[var(--color-primary)]">
+      <section className="relative overflow-hidden py-16 md:py-20">
+        <Image
+          src="/Grass Background.jpg"
+          alt="Grass background panorama"
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-[var(--color-primary)]/70 mix-blend-multiply" />
+        <div className="relative mx-auto w-full max-w-7xl px-6">
+          <h2 className="text-center font-headline text-4xl font-extrabold text-white">
             Why Reach Out to Beklac?
           </h2>
           <div className="mt-9 grid gap-5 md:grid-cols-3">

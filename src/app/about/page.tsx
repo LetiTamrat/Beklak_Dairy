@@ -55,15 +55,12 @@ export default function AboutPage() {
           priority
         />
 
-        <div className="relative mx-auto flex w-full max-w-7xl px-6 py-24 md:py-28">
-          <div className="max-w-3xl rounded-[2rem] bg-white/70 p-8 md:p-12">
-            <p className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-secondary)]">
-              About Beklac Dairy
-            </p>
-            <h1 className="mt-4 font-headline text-5xl font-extrabold leading-[1.05] tracking-tight text-[var(--color-primary)] md:text-7xl">
+        <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 min-h-[620px]">
+          <div className="max-w-3xl">
+            <h1 className="font-headline text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
               {aboutContent.heroTitle}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/90">
               {aboutContent.heroSubtitle}
             </p>
           </div>
@@ -71,8 +68,8 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-[var(--color-surface)] py-20">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-12 md:items-center">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl md:col-span-7">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-12 md:items-stretch">
+          <div className="relative h-full w-full min-h-[400px] overflow-hidden rounded-[2rem] shadow-2xl md:col-span-7">
             <Image
               src={aboutImages.story}
               alt="Beklac dairy process"
@@ -82,27 +79,30 @@ export default function AboutPage() {
             />
           </div>
 
-          <div className="md:col-span-5">
-            <h2 className="font-headline text-4xl font-bold text-[var(--color-primary)]">
-              Our Story
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
-              {aboutContent.story}
-            </p>
+          <div className="flex h-full flex-col justify-between md:col-span-5 py-2">
+            <div>
+              <h2 className="font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
+                Our Story
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+                {aboutContent.story}
+              </p>
+            </div>
+
             <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-[var(--color-surface-container-low)] p-4">
+              <div className="rounded-2xl bg-[var(--color-surface-container-low)] p-5">
                 <p className="font-headline text-3xl font-extrabold text-[var(--color-secondary)]">
                   100%
                 </p>
-                <p className="text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">
+                <p className="mt-1 text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">
                   Quality Focused
                 </p>
               </div>
-              <div className="rounded-2xl bg-[var(--color-surface-container-low)] p-4">
+              <div className="rounded-2xl bg-[var(--color-surface-container-low)] p-5">
                 <p className="font-headline text-3xl font-extrabold text-[var(--color-secondary)]">
                   Daily
                 </p>
-                <p className="text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">
+                <p className="mt-1 text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">
                   Fresh Processing
                 </p>
               </div>
@@ -111,17 +111,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[var(--color-surface-container-low)] py-20">
-        <div className="mx-auto w-full max-w-7xl px-6">
-          <h2 className="text-center font-headline text-4xl font-extrabold text-[var(--color-primary)] md:text-5xl">
+      <section className="relative py-20">
+        <Image
+          src={aboutImages.hero}
+          alt="Grass background"
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative mx-auto w-full max-w-7xl px-6">
+          <h2 className="text-center font-headline text-4xl font-extrabold leading-tight text-white md:text-5xl">
             What Drives Us
           </h2>
           <div className="mt-10 grid gap-6 md:grid-cols-4">
             {aboutContent.values.map((value) => (
               <article
                 key={value.title}
-                className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20"
-              >
+                className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20">
                 <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">
                   {value.title}
                 </h3>
@@ -138,10 +145,7 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-7xl px-6">
           <div className="grid overflow-hidden rounded-[2.2rem] bg-[var(--color-primary)] shadow-2xl md:grid-cols-5">
             <div className="p-10 text-white md:col-span-3 md:p-14">
-              <p className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">
-                Mission & Vision
-              </p>
-              <h2 className="mt-4 font-headline text-4xl font-extrabold md:text-5xl">
+              <h2 className="font-headline text-4xl font-extrabold md:text-5xl">
                 Our Mission
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-blue-100">
@@ -152,9 +156,6 @@ export default function AboutPage() {
                   <li key={point}>• {point}</li>
                 ))}
               </ul>
-              <p className="mt-8 rounded-2xl bg-white/10 p-5 text-sm leading-relaxed text-white">
-                {aboutContent.story}
-              </p>
             </div>
 
             <div className="relative min-h-[300px] md:col-span-2 md:min-h-full">
@@ -165,49 +166,10 @@ export default function AboutPage() {
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 40vw"
               />
+              <div className="absolute inset-x-0 bottom-0 bg-[var(--color-primary)]/80 p-5 text-sm leading-relaxed text-white backdrop-blur-sm md:m-4 md:rounded-xl">
+                {aboutContent.story}
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[var(--color-surface)] py-20">
-        <div className="mx-auto w-full max-w-7xl px-6">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-headline text-4xl font-extrabold text-[var(--color-primary)]">
-              Leadership & Teams
-            </h2>
-            <span className="rounded-full bg-amber-100 px-4 py-2 text-xs font-label font-semibold uppercase tracking-wider text-amber-900">
-              Copy review: profile names from design mock
-            </span>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-4">
-            {leadershipCards.map((card, index) => (
-              <article
-                key={card.name}
-                className={`group relative overflow-hidden rounded-[2rem] bg-[var(--color-surface-container-low)] ${
-                  index === 0
-                    ? "md:col-span-2 md:row-span-2 md:min-h-[540px]"
-                    : "min-h-[260px]"
-                }`}
-              >
-                <Image
-                  src={card.image}
-                  alt={card.name}
-                  fill
-                  className="object-cover transition duration-700 group-hover:scale-110"
-                  sizes={
-                    index === 0
-                      ? "(max-width: 768px) 100vw, 50vw"
-                      : "(max-width: 768px) 100vw, 25vw"
-                  }
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent p-6 text-white">
-                  <p className="font-headline text-lg font-bold">{card.name}</p>
-                  <p className="text-sm text-white/85">{card.role}</p>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>

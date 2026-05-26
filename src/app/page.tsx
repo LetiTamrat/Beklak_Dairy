@@ -67,7 +67,7 @@ export default function HomePage() {
         <div className="relative mx-auto flex min-h-[92vh] max-w-7xl items-center px-6 py-24">
           <div className="max-w-3xl">
             {/* TITLE */}
-           <h1 className="mt-7 font-headline text-5xl font-black leading-[0.95] tracking-[-0.035em] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="mt-7 font-headline text-5xl font-black leading-[0.95] tracking-[-0.035em] text-white sm:text-5xl md:text-6xl lg:text-7xl">
               {homeContent.heroTitle}
             </h1>
 
@@ -98,15 +98,15 @@ export default function HomePage() {
 
       {/* ABOUT SECTION */}
       <section className="bg-[var(--color-surface-container-low)] py-24">
-        <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
+        <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-stretch">
           {/* IMAGE */}
-          <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl">
+          <div className="relative h-full w-full min-h-[400px]">
+            <div className="relative h-full w-full overflow-hidden rounded-[2.5rem] shadow-2xl">
               <Image
                 src={homeImages.highlands}
                 alt="Beklac Dairy sourcing farms"
                 fill
-                className="object-cover"
+                className="object-cover object-center scale-[1.12]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
@@ -159,77 +159,87 @@ export default function HomePage() {
       </section>
 
       {/* PRODUCTS SECTION */}
-      <section className="bg-[var(--color-surface)] py-28">
+      <section className="bg-[var(--color-surface)] py-28 relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-6">
           {/* CLEAN TWO-COLUMN LAYOUT */}
           <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
             {/* LEFT: PRODUCT IMAGE */}
-            <div className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#c8e6c9] to-[#7fb285]" />
-                <Image
-                  src="/Cup PNG.png"
-                  alt="Nutritious Cultured Products"
-                  fill
-                  className="object-contain object-center mix-blend-multiply"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
+            <div className="relative flex h-full min-h-[420px] w-full items-center justify-center">
+              <div className="absolute inset-0 bg-green-50/50 rounded-full blur-3xl scale-125 -z-10 mix-blend-multiply" />
+              <Image
+                src="/Cup PNG.png"
+                alt="Nutritious Cultured Products"
+                fill
+                className="object-contain object-center scale-[1.05] drop-shadow-2xl animate-float"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
 
             {/* RIGHT: PRODUCT DETAILS */}
-            <div>
-              
-
-              <h2 className="mt-6 font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
+            <div className="flex flex-col">
+              <h2 className="mt-2 font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
                 Nutritious Cultured Products
               </h2>
 
-              <p className="mt-6 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
                 Crafted with care from the finest milk, our cultured yogurt
                 products are rich in probiotics and essential nutrients. Each
                 serving delivers natural goodness and authentic taste that our
                 customers have come to love and trust.
               </p>
 
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl bg-emerald-50 p-6">
-                  <h3 className="font-headline text-lg font-bold text-[var(--color-secondary)]">
-                    Rich in Probiotics
-                  </h3>
-                  <p className="mt-2 text-sm text-[var(--color-on-surface-variant)]">
-                    Live cultures support digestive health and wellness.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-emerald-50 p-6">
-                  <h3 className="font-headline text-lg font-bold text-[var(--color-secondary)]">
-                    100% Fresh Milk
-                  </h3>
-                  <p className="mt-2 text-sm text-[var(--color-on-surface-variant)]">
-                    Made from quality certified local sources.
-                  </p>
-                </div>
+              <div className="mt-8">
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <div className="mt-2 flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-secondary)]"></div>
+                    <p className="text-[var(--color-on-surface-variant)] leading-relaxed">
+                      <strong className="font-headline text-[var(--color-primary)]">
+                        Rich in Probiotics:
+                      </strong>{" "}
+                      Live cultures support digestive health and wellness.
+                    </p>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="mt-2 flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-secondary)]"></div>
+                    <p className="text-[var(--color-on-surface-variant)] leading-relaxed">
+                      <strong className="font-headline text-[var(--color-primary)]">
+                        100% Fresh Milk:
+                      </strong>{" "}
+                      Made from quality certified local sources.
+                    </p>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="mt-2 flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-secondary)]"></div>
+                    <p className="text-[var(--color-on-surface-variant)] leading-relaxed">
+                      <strong className="font-headline text-[var(--color-primary)]">
+                        Certified Quality:
+                      </strong>{" "}
+                      Rigorously tested for safety and consistency.
+                    </p>
+                  </li>
+                </ul>
               </div>
 
-              <div className="mt-8 flex gap-3 flex-wrap">
-                <span className="inline-flex items-center gap-2 bg-[var(--color-secondary)]/10 text-[var(--color-secondary)] px-4 py-2 rounded-full text-sm font-semibold">
-                  ✓ Probiotic Rich
-                </span>
-                <span className="inline-flex items-center gap-2 bg-[var(--color-secondary)]/10 text-[var(--color-secondary)] px-4 py-2 rounded-full text-sm font-semibold">
-                  ✓ Nutritious
-                </span>
-                <span className="inline-flex items-center gap-2 bg-[var(--color-secondary)]/10 text-[var(--color-secondary)] px-4 py-2 rounded-full text-sm font-semibold">
-                  ✓ Certified Quality
-                </span>
+              <div className="mt-10 flex">
+                <a
+                  href="/products"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-8 py-4 font-headline text-sm font-bold uppercase tracking-wide text-white shadow-xl shadow-blue-900/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-primary-container)]">
+                  <span>More healthy products coming...</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
+                    <path
+                      d="M4 10h10m0 0-4-4m4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
               </div>
-
-              <a
-                href="/products"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-secondary)] px-7 py-4 font-headline text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-green-900/20 transition-all duration-300 hover:bg-[var(--color-secondary-container)]">
-                <span>Learn More</span>
-                <ArrowIcon />
-              </a>
             </div>
           </div>
         </div>
@@ -259,23 +269,21 @@ export default function HomePage() {
             standards are built into every product line.
           </p>
 
-          <div className="mt-12 rounded-[2rem] bg-white p-8 shadow-sm">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-              {qualityMarks.map((mark) => (
-                <div
-                  key={mark}
-                  className="rounded-2xl bg-[var(--color-surface-container-low)] px-6 py-6 text-center hover:shadow-md transition duration-300 hover:-translate-y-1">
-                  <div className="flex justify-center mb-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] text-lg">
-                      ✓
-                    </div>
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {qualityMarks.map((mark) => (
+              <div
+                key={mark}
+                className="rounded-2xl bg-[var(--color-surface-container-low)] px-6 py-6 text-center hover:shadow-md transition duration-300 hover:-translate-y-1">
+                <div className="flex justify-center mb-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] text-lg">
+                    ✓
                   </div>
-                  <h3 className="font-headline font-extrabold text-[var(--color-primary)] text-sm leading-snug">
-                    {mark}
-                  </h3>
                 </div>
-              ))}
-            </div>
+                <h3 className="font-headline font-extrabold text-[var(--color-primary)] text-sm leading-snug">
+                  {mark}
+                </h3>
+              </div>
+            ))}
           </div>
         </div>
       </section>

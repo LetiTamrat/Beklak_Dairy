@@ -14,164 +14,125 @@ const productsImages = {
 export default function ProductsPage() {
   return (
     <SiteShell currentPath="/products">
-      <section className="relative overflow-hidden">
-        <div className="relative min-h-[580px]">
-          <Image
-            src={productsImages.hero}
-            alt="Beklac highland dairy farm"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-surface)] via-[var(--color-surface)]/65 to-transparent" />
+      {/* HERO SECTION */}
+      <section className="relative min-h-[580px] overflow-hidden">
+        {/* VIDEO BACKGROUND */}
+        <div className="absolute inset-0">
+          <video
+            src="/video/cow-video.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero-poster.jpg"
+            aria-hidden="true"
+            className="h-full w-full scale-[1.03] object-cover"></video>
+        </div>
 
-          <div className="relative mx-auto w-full max-w-7xl px-6 py-20 md:py-28">
-            <span className="inline-flex rounded-full bg-[var(--color-secondary-container)] px-4 py-2 font-label text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-secondary)]">
-              Product Portfolio
-            </span>
-            <h1 className="mt-5 max-w-3xl font-headline text-5xl font-extrabold leading-[1.04] tracking-tight text-[var(--color-primary)] md:text-7xl">
+        {/* HERO CONTENT */}
+        <div className="relative mx-auto flex min-h-[580px] w-full max-w-7xl items-center px-6 py-20 md:py-28">
+          <div className="max-w-3xl">
+            <h1 className="font-headline text-5xl font-extrabold leading-[1.04] tracking-tight text-white md:text-7xl">
               {productsContent.heroTitle}
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
               {productsContent.heroSubtitle}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="sticky top-[130px] z-40 border-y border-[var(--color-outline-variant)]/25 bg-[var(--color-surface)]/90 py-4 backdrop-blur-md md:top-28">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-6">
-          <div className="flex flex-wrap gap-2">
-            {productsContent.categories.map((category, index) => (
-              <button
-                key={category}
-                type="button"
-                className={`rounded-full px-5 py-2 text-xs font-label font-semibold uppercase tracking-wide transition ${
-                  index === 0
-                    ? "bg-[var(--color-primary)] text-white"
-                    : "bg-[var(--color-surface-container-low)] text-[var(--color-on-surface-variant)] hover:bg-[var(--color-surface-container-high)]"
-                }`}>
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <label className="flex min-w-[220px] items-center gap-2 rounded-full border border-[var(--color-outline-variant)]/40 bg-[var(--color-surface-container-low)] px-4 py-2 text-sm text-[var(--color-on-surface-variant)]">
-            <span aria-hidden>🔍</span>
-            <input
-              type="text"
-              placeholder="Find your product"
-              className="w-full bg-transparent text-sm outline-none"
-              aria-label="Find your product"
-            />
-          </label>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-7xl px-6 py-14">
-        <div className="grid gap-7 md:grid-cols-3">
-          <article className="group relative overflow-hidden rounded-[2rem] md:col-span-2 md:min-h-[420px]">
-            <Image
-              src={productsImages.featuredCheese}
-              alt="Beklac dairy range showcase"
-              fill
-              className="object-cover transition duration-700 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, 66vw"
-            />
-            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/20 to-transparent p-8 text-white">
-              <span className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-green-200">
-                Featured
-              </span>
-              <h2 className="mt-2 font-headline text-3xl font-bold">
-                Milk-Based Product Excellence
-              </h2>
-              <p className="mt-2 max-w-lg text-sm text-white/90">
-                Reliable quality standards across fresh milk, cultured products,
-                cream, and butter lines.
-              </p>
-            </div>
-          </article>
-
-          {productsContent.products.slice(1, 3).map((item) => (
-            <article
-              key={item.name}
-              className="group flex flex-col rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-[var(--color-outline-variant)]/25">
-              <div className="relative mb-5 aspect-square overflow-hidden rounded-2xl bg-[var(--color-surface-container-low)]">
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  className="object-contain p-5 transition duration-500 group-hover:scale-110"
-                  sizes="(max-width: 768px) 100vw, 30vw"
-                />
-              </div>
-              <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">
-                {item.name}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
-                {item.description}
-              </p>
-            </article>
-          ))}
-
-          {productsContent.products
-            .filter((item) => item.name !== "Yogurt" && item.name !== "Cream")
-            .map((item) => (
-              <article
-                key={item.name}
-                className="group flex flex-col rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-[var(--color-outline-variant)]/25">
-                <div className="relative mb-5 aspect-square overflow-hidden rounded-2xl bg-[var(--color-surface-container-low)]">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    className={`transition duration-500 group-hover:scale-105 ${
-                      item.name === "Fresh Milk"
-                        ? "object-cover"
-                        : "object-contain p-5"
-                    }`}
-                    sizes="(max-width: 768px) 100vw, 30vw"
-                  />
-                </div>
-                <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">
-                  {item.name}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
-                  {item.description}
-                </p>
-              </article>
-            ))}
-
-          <article className="grid gap-6 rounded-[2rem] bg-[var(--color-secondary-container)] p-8 md:col-span-2 md:grid-cols-2 md:items-center">
-            <div>
-              <p className="font-label text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-secondary)]">
-                Fallback copy section
-              </p>
-              <h3 className="mt-3 font-headline text-3xl font-extrabold text-[var(--color-primary)]">
-                Salted Farmhouse Butter Spotlight
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
-                This campaign-style feature block mirrors the design reference
-                and should be reviewed against final approved product copy.
-              </p>
-            </div>
-            <div className="relative aspect-square overflow-hidden rounded-2xl">
+      {/* SINGLE PRODUCT DISPLAY - MATCHING HOMEPAGE */}
+      <section className="bg-[var(--color-surface)] py-28 relative overflow-hidden">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
+            {/* LEFT: PRODUCT IMAGE */}
+            <div className="relative flex h-full min-h-[420px] w-full items-center justify-center">
+              <div className="absolute inset-0 bg-green-50/50 rounded-full blur-3xl scale-125 -z-10 mix-blend-multiply" />
               <Image
-                src={productsImages.butter}
-                alt="Beklac product cup"
+                src="/Cup PNG.png"
+                alt="Nutritious Cultured Products"
                 fill
-                className="object-contain"
-                sizes="(max-width: 768px) 100vw, 30vw"
+                className="object-contain object-center scale-[1.05] drop-shadow-2xl animate-float"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
-          </article>
+
+            {/* RIGHT: PRODUCT DETAILS */}
+            <div className="flex flex-col">
+              <h2 className="mt-2 font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
+                Nutritious Cultured Products
+              </h2>
+
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+                Crafted with care from the finest milk, our cultured yogurt
+                products are rich in probiotics and essential nutrients. Each
+                serving delivers natural goodness and authentic taste that our
+                customers have come to love and trust.
+              </p>
+
+              <div className="mt-8">
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <div className="mt-2 flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-secondary)]"></div>
+                    <p className="text-[var(--color-on-surface-variant)] leading-relaxed">
+                      <strong className="font-headline text-[var(--color-primary)]">
+                        Rich in Probiotics:
+                      </strong>{" "}
+                      Live cultures support digestive health and wellness.
+                    </p>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="mt-2 flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-secondary)]"></div>
+                    <p className="text-[var(--color-on-surface-variant)] leading-relaxed">
+                      <strong className="font-headline text-[var(--color-primary)]">
+                        100% Fresh Milk:
+                      </strong>{" "}
+                      Made from quality certified local sources.
+                    </p>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="mt-2 flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-secondary)]"></div>
+                    <p className="text-[var(--color-on-surface-variant)] leading-relaxed">
+                      <strong className="font-headline text-[var(--color-primary)]">
+                        Certified Quality:
+                      </strong>{" "}
+                      Rigorously tested for safety and consistency.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mt-10 flex">
+                <a
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-8 py-4 font-headline text-sm font-bold uppercase tracking-wide text-white shadow-xl shadow-blue-900/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-primary-container)]">
+                  <span>Contact Sales for Orders</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
+                    <path
+                      d="M4 10h10m0 0-4-4m4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
+      {/* WHY CHOOSE SECTION */}
       <section className="bg-[var(--color-surface-container-low)] py-20">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-2 md:items-center">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-xl">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-2 items-stretch">
+          <div className="relative overflow-hidden rounded-[2rem] shadow-xl min-h-[400px] w-full h-full">
             <Image
               src={productsImages.cows}
               alt="Pasture-fed cattle"
@@ -181,20 +142,20 @@ export default function ProductsPage() {
             />
           </div>
 
-          <div>
-            <h2 className="font-headline text-4xl font-extrabold text-[var(--color-primary)]">
+          <div className="flex flex-col flex-grow">
+            <h2 className="font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
               Why Choose Beklac Products?
             </h2>
-            <ul className="mt-7 space-y-5">
-              <li className="rounded-2xl bg-white p-5 text-sm leading-relaxed text-[var(--color-on-surface-variant)] shadow-sm">
+            <ul className="mt-8 flex flex-col justify-between flex-grow gap-5">
+              <li className="rounded-2xl bg-white p-6 text-base leading-relaxed text-[var(--color-on-surface-variant)] shadow-sm border border-[var(--color-primary)]/5 h-full">
                 Rigorous hygiene and quality standards from milk collection
                 through processing.
               </li>
-              <li className="rounded-2xl bg-white p-5 text-sm leading-relaxed text-[var(--color-on-surface-variant)] shadow-sm">
+              <li className="rounded-2xl bg-white p-6 text-base leading-relaxed text-[var(--color-on-surface-variant)] shadow-sm border border-[var(--color-primary)]/5 h-full">
                 Reliable freshness, taste, and consistency for households and
                 business customers.
               </li>
-              <li className="rounded-2xl bg-white p-5 text-sm leading-relaxed text-[var(--color-on-surface-variant)] shadow-sm">
+              <li className="rounded-2xl bg-white p-6 text-base leading-relaxed text-[var(--color-on-surface-variant)] shadow-sm border border-[var(--color-primary)]/5 h-full">
                 Local sourcing partnerships that strengthen farming communities
                 and long-term supply resilience.
               </li>
