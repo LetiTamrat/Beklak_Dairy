@@ -73,7 +73,7 @@ export default function ContactPage() {
   };
   return (
     <SiteShell currentPath="/contact">
-      <section className="relative overflow-hidden pb-16 pt-28 md:pt-40 md:pb-20">
+      <section className="relative pt-28 md:pt-40 pb-0">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-2 md:items-center">
           <div>
             <h1 className="font-headline text-5xl font-extrabold leading-[1.06] text-[var(--color-primary)] md:text-7xl">
@@ -84,12 +84,14 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="relative min-h-[340px] md:min-h-[520px] flex items-center justify-center overflow-hidden">
+          <div
+            className="relative flex items-end justify-center"
+            style={{ height: "620px" }}>
             <Image
               src={contactImages.hero}
               alt="Contact illustration"
               fill
-              className="object-contain object-top transform scale-105 md:scale-110 translate-y-2 md:translate-y-4"
+              className="object-contain object-bottom"
               sizes="(max-width: 768px) 100vw, 50vw"
               priority
             />
@@ -106,7 +108,7 @@ export default function ContactPage() {
             <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
               {submitStatus === "success" && (
                 <div className="rounded-xl bg-green-50 p-4 text-sm text-green-800">
-                  ✓ Message sent successfully! We'll get back to you soon.
+                  ✓ Message sent successfully! We&apos;ll get back to you soon.
                 </div>
               )}
 

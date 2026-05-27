@@ -115,7 +115,14 @@ export const productsContent = {
   heroTitle: "Dairy Products Crafted with Care",
   heroSubtitle:
     "From fresh milk to cultured and cream-based products, Beklac Dairy delivers dependable quality, nutrition, and taste.",
-  categories: ["All Products", "Fresh Milk", "Yogurt", "Cream", "Butter", "Others"],
+  categories: [
+    "All Products",
+    "Fresh Milk",
+    "Yogurt",
+    "Cream",
+    "Butter",
+    "Others",
+  ],
   products: [
     {
       name: "Fresh Milk",
@@ -179,7 +186,7 @@ export const contactContent = {
   heroSubtitle:
     "For product inquiries, distribution discussions, or partnership opportunities, our team is ready to help.",
   officeHint: "Tulefa, in the green highlands where Oromia and Amhara meet.",
-  email: "info@beklacdairy.com",
-  phone: "+251 900 000 000",
+  email: "Info@beklacdairy.com",
+  phone: "+251 990179977",
   contactSource: "fallback-mock" as CopySource,
 };

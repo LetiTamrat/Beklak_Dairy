@@ -77,16 +77,20 @@ function MobileMenu({
             {navLinks.map((link) => {
               const active = isActivePath(currentPath, link.href);
 
+              const mobileLinkClasses = forceDarkNavText
+                ? active
+                  ? "text-black bg-white/0 pl-3"
+                  : "text-black hover:text-black hover:bg-white/5"
+                : active
+                  ? "text-[var(--color-primary)] bg-white/0 border-l-4 border-[var(--color-primary)] pl-3"
+                  : "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)] hover:bg-white/5";
+
               return (
                 <Link
                   key={`mobile-${link.href}`}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`block px-4 py-3 font-headline text-sm font-semibold transition-colors duration-200 ${
-                    active
-                      ? "text-[var(--color-primary)] bg-white/0 border-l-4 border-[var(--color-primary)] pl-3"
-                      : "text-[var(--color-on-surface-variant)] hover:text-[var(--color-primary)] hover:bg-white/5"
-                  }`}>
+                  className={`block px-4 py-3 font-headline text-sm font-semibold transition-colors duration-200 ${mobileLinkClasses}`}>
                   {link.label}
                 </Link>
               );
@@ -156,13 +160,23 @@ export default function SiteShell({
               {navLinks.map((link) => {
                 const active = isActivePath(currentPath, link.href);
 
-                const activeClasses = navTextDark
-                  ? "text-[var(--color-on-surface)] border-b-2 border-[var(--color-primary)] pb-1"
-                  : "text-white border-b-2 border-[var(--color-primary)] pb-1";
+                const secondVideo = forceDarkNavText;
 
-                const inactiveClasses = navTextDark
-                  ? "text-[var(--color-on-surface)] hover:text-[var(--color-primary)] hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1"
-                  : "text-white/80 hover:text-white hover:border-b-2 hover:border-[var(--color-primary)] hover:pb-1";
+                const activeClasses = secondVideo
+                  ? "text-black border-b-2 border-black pb-1"
+                  : headerActive
+                    ? "text-black border-b-2 border-black pb-1"
+                    : navTextDark
+                      ? "text-[var(--color-on-surface)] border-b-2 border-white pb-1"
+                      : "text-white border-b-2 border-white pb-1";
+
+                const inactiveClasses = secondVideo
+                  ? "text-black hover:text-black hover:border-b-2 hover:border-black hover:pb-1"
+                  : headerActive
+                    ? "text-black hover:text-black hover:border-b-2 hover:border-black hover:pb-1"
+                    : navTextDark
+                      ? "text-[var(--color-on-surface)] hover:text-[var(--color-primary)] hover:border-b-2 hover:border-white hover:pb-1"
+                      : "text-white/80 hover:text-white hover:border-b-2 hover:border-white hover:pb-1";
 
                 return (
                   <Link

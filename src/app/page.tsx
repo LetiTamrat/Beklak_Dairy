@@ -27,6 +27,21 @@ const qualityMarks = [
   "Reliable Distribution",
 ];
 
+const credentialPartners = [
+  {
+    src: "/logoo1.png",
+    alt: "Quality certification logo 1",
+  },
+  {
+    src: "/logoo2.jpg",
+    alt: "Quality certification logo 2",
+  },
+  {
+    src: "/logoo3.png",
+    alt: "Quality certification logo 3",
+  },
+];
+
 function ArrowIcon() {
   return (
     <svg
@@ -366,6 +381,41 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* QUALITY CREDENTIALS SECTION */}
+      <section className="bg-[var(--color-surface-container-low)] py-20">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="mt-4 font-headline text-3xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
+              Certified Quality You Can Trust
+            </h2>
+            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+              Our commitment to excellence is verified by leading industry
+              authorities. We strictly adhere to international safety and
+              quality standards to bring you pure, premium dairy products every
+              single day.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {credentialPartners.map((partner) => (
+              <div
+                key={partner.src}
+                className="flex min-h-[180px] items-center justify-center rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-[var(--color-outline-variant)]/15 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative h-24 w-full max-w-[220px]">
+                  <Image
+                    src={partner.src}
+                    alt={partner.alt}
+                    fill
+                    className="object-contain"
+                    sizes="220px"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
