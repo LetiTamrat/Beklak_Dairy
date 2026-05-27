@@ -49,6 +49,8 @@ export default function HomePage() {
   const [activeHeroVideo, setActiveHeroVideo] = useState<1 | 2>(1);
   const [isHeroTransitioning, setIsHeroTransitioning] = useState(false);
   const [heroDisplayDurationMs, setHeroDisplayDurationMs] = useState(8000);
+  const [secondHeroDisplayDurationMs, setSecondHeroDisplayDurationMs] =
+    useState(20000);
   const firstHeroVideoRef = useRef<HTMLVideoElement | null>(null);
   const secondHeroVideoRef = useRef<HTMLVideoElement | null>(null);
   const heroTransitionTimeoutRef = useRef<number | null>(null);
@@ -89,7 +91,7 @@ export default function HomePage() {
     heroCycleTimeoutRef.current = window.setTimeout(() => {
       startHeroTransition(1);
       heroCycleTimeoutRef.current = null;
-    }, heroDisplayDurationMs);
+    }, secondHeroDisplayDurationMs);
 
     return () => clearHeroTimeout(heroCycleTimeoutRef);
   }, [activeHeroVideo, heroDisplayDurationMs, startHeroTransition]);
@@ -141,7 +143,13 @@ export default function HomePage() {
               }
             }}
             onEnded={() => startHeroTransition(2)}
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${activeHeroVideo === 1 ? (isHeroTransitioning ? "opacity-70 scale-[1.07] blur-[1px]" : "opacity-100 scale-[1.03]") : "opacity-0 scale-[1.08]"}`}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+              activeHeroVideo === 1 ? "opacity-100" : "opacity-0"
+            }`}
+            style={{
+              transform: activeHeroVideo === 1 ? "scale(1.04)" : "scale(1)",
+              transition: `transform ${heroDisplayDurationMs}ms linear, opacity 1000ms ease`,
+            }}
           />
 
           <video
@@ -152,7 +160,22 @@ export default function HomePage() {
             playsInline
             preload="metadata"
             aria-hidden="true"
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${activeHeroVideo === 2 ? (isHeroTransitioning ? "opacity-70 scale-[1.07] blur-[1px]" : "opacity-100 scale-[1.09] blur-0") : "opacity-0 scale-[1.01]"}`}
+            onLoadedMetadata={() => {
+              const heroDurationSeconds = secondHeroVideoRef.current?.duration;
+
+              if (heroDurationSeconds && Number.isFinite(heroDurationSeconds)) {
+                setSecondHeroDisplayDurationMs(
+                  Math.round(heroDurationSeconds * 1000),
+                );
+              }
+            }}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+              activeHeroVideo === 2 ? "opacity-100" : "opacity-0"
+            }`}
+            style={{
+              transform: activeHeroVideo === 2 ? "scale(1.04)" : "scale(1)",
+              transition: `transform ${secondHeroDisplayDurationMs}ms linear, opacity 1000ms ease`,
+            }}
           />
         </div>
 

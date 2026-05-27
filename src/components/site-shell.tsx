@@ -202,7 +202,7 @@ export default function SiteShell({
 
       {/* --- UPDATED CREATIVE GRASS FOOTER --- */}
       <footer className="relative mt-16 overflow-hidden bg-[#fbfaf6] pt-24 text-[#333333]">
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-[1.15fr_0.65fr_2fr] md:items-start">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-[1.2fr_0.9fr_0.9fr] md:items-start">
           {/* Column 1: Logo & Summary */}
           <div className="max-w-[230px] space-y-6">
             <Link href="/" className="inline-flex items-start">
@@ -242,32 +242,17 @@ export default function SiteShell({
             </ul>
           </div>
 
-          {/* Column 3: Why Beklac + Contact */}
-          <div className="grid gap-8 md:grid-cols-2 md:gap-12 md:pt-8">
-            <div className="space-y-4">
-              <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
-                WHY BEKLAC
-              </h4>
-              <ul className="space-y-3 text-[11px] font-light text-black">
-                <li>Strict hygiene and testing</li>
-                <li>Reliable production quality</li>
-                <li>Local farmer partnerships</li>
-                <li>Sustainable growth mindset</li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
-                CONTACT
-              </h4>
-              <div className="space-y-3 text-[11px] font-light leading-relaxed text-black">
-                <p>
-                  {contactContent.officeHint ||
-                    "Tulefa, in the green highlands where Oromia and Amhara meet."}
-                </p>
-                <p>{contactContent.email}</p>
-                <p>{contactContent.phone}</p>
-              </div>
+          <div className="space-y-4 md:pt-8">
+            <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
+              CONTACT
+            </h4>
+            <div className="space-y-3 text-[11px] font-light leading-relaxed text-black">
+              <p>
+                {contactContent.officeHint ||
+                  "Tulefa, in the green highlands where Oromia and Amhara meet."}
+              </p>
+              <p>{contactContent.email}</p>
+              <p>{contactContent.phone}</p>
             </div>
           </div>
         </div>

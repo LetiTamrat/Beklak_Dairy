@@ -84,12 +84,12 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="relative min-h-[340px] md:min-h-[420px] flex items-center justify-center">
+          <div className="relative min-h-[340px] md:min-h-[520px] flex items-center justify-center overflow-hidden">
             <Image
               src={contactImages.hero}
               alt="Contact illustration"
               fill
-              className="object-contain"
+              className="object-contain object-top transform scale-105 md:scale-110 translate-y-2 md:translate-y-4"
               sizes="(max-width: 768px) 100vw, 50vw"
               priority
             />
