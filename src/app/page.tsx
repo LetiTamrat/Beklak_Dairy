@@ -20,11 +20,11 @@ const homeImages = {
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBxziL95quEk-fSuFRJ4Uu4ONHlqXyCXEEc9rUomfFIb_52ajI6iTDM8-qVOE9UJpa9ffuocjy6SeU4pPzMTLMWn-wty8ZTgqaKcaB0tLzqKyIiwkI_22zNE4ch4_AnhZb6j0EWyvZD85R5gU_oWHSslLGl3lHGefXkxO6ciI_bAn2OuHbQpqTvDyNUn2ilgok3m3dRUz9RlhOlXuYTmNzDjYT2bM7imnq6KCIgRgT5Yd5JVRxHoP8AzpeD8Y6_saYmNeTxLQJK32xS",
 };
 
-const qualityMarks = [
-  "Strict Hygiene",
-  "Quality Testing",
-  "Food Safety",
-  "Reliable Distribution",
+const qualityCards = [
+  { src: "/strict-hygine.png", title: "Strict Hygiene" },
+  { src: "/quality-testing.png", title: "Quality Testing" },
+  { src: "/food-safety.png", title: "Food Safety" },
+  { src: "/realible-distribution.png", title: "Reliable Distribution" },
 ];
 
 const credentialPartners = [
@@ -444,19 +444,34 @@ export default function HomePage() {
             standards are built into every product line.
           </p>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {qualityMarks.map((mark) => (
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {qualityCards.map((card) => (
               <div
-                key={mark}
-                className="rounded-2xl bg-[var(--color-surface-container-low)] px-6 py-6 text-center hover:shadow-md transition duration-300 hover:-translate-y-1">
-                <div className="flex justify-center mb-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] text-lg">
-                    ✓
+                key={card.title}
+                className="relative mx-2 overflow-hidden rounded-2xl bg-white/95 shadow-xl transition-transform duration-300 hover:-translate-y-2">
+                <div className="relative h-56 w-full bg-white">
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={card.src}
+                      alt={card.title}
+                      fill
+                      className="object-cover object-center rounded-t-2xl"
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                    />
+                  </div>
+
+                  <div className="absolute left-1/2 -bottom-6 -translate-x-1/2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md">
+                    <span className="text-[var(--color-primary)] font-bold">
+                      ✓
+                    </span>
                   </div>
                 </div>
-                <h3 className="font-headline font-extrabold text-[var(--color-primary)] text-sm leading-snug">
-                  {mark}
-                </h3>
+
+                <div className="pt-8 pb-6 text-center">
+                  <h3 className="font-headline font-extrabold text-[var(--color-primary)] text-sm">
+                    {card.title}
+                  </h3>
+                </div>
               </div>
             ))}
           </div>
