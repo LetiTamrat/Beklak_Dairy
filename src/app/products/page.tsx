@@ -27,8 +27,8 @@ export default function ProductsPage() {
         <div className="absolute inset-0 bg-black/30" />
 
         {/* HERO CONTENT */}
-        <div className="relative mx-auto flex min-h-[100vh] w-full max-w-7xl items-center px-6 py-20 md:py-28">
-          <div className="max-w-3xl">
+        <div className="relative mx-auto flex min-h-[100vh] w-full max-w-7xl items-end px-6 pb-16 pt-24 md:pb-24 md:pt-32">
+          <div className="max-w-3xl rounded-[2rem] p-8 md:p-12">
             <h1 className="font-headline text-5xl font-extrabold leading-[1.04] tracking-tight text-white md:text-7xl">
               {productsContent.heroTitle}
             </h1>

@@ -121,7 +121,13 @@ export default function HomePage() {
       {/* ─── HERO SECTION ─────────────────────────────────────────── */}
       <section className="relative min-h-[100vh] overflow-hidden">
         {/* ── BACKGROUND LAYER (z-0) ── */}
-        <div className="absolute inset-0 z-0 bg-black">
+        <div
+          className="absolute inset-0 z-0 bg-[var(--color-surface)]"
+          style={{
+            backgroundImage: `url(${heroImages[0].src})`,
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+          }}>
           {heroImages.map((img, index) => {
             const diff = index - activeHeroImageIndex;
             let translateX = "100%";

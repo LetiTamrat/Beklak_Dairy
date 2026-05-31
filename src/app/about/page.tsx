@@ -7,8 +7,7 @@ const aboutImages = {
   hero: "/image3.jpg",
   story:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuD5SQcLiDSZn_5CHpssZ9ZZRxefpVhQZPBsdxkuopDIx3e_jAQdpqVMoiLbmYUdhXZhFd12OQubUs7jEOG-aKXxPmooDJpxIuGj-mEN6aX2EMF7KjNMMd5Keu0Ih9lIbOiqNjR3FfaCZmInTdo09sgdsW4hxZJmz6IjOZVklSk6ZvGa8Qwle8bLUZiy1pAXfNQgHp9kjZXkAQQYS_kCARP6fq1BPfQh-xakMl3nqdzWoZfJdySvhUz1j-4E_IpCsTEdkZF6VOG9SQ8J",
-  mission:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBWcXaADUcr5ggp02vskzr_rNMi75NIWOatCQaqWdejtcc-Ol-Xdo1ko-uxoFWH7fg88gG1UnwlL9qMlQy0Sg7FYNrYCQzV9_jw61n2LSt0tGGI0UBIjBG6e70TGnfLts8Ds16ZzA6bx57lZAR_z46IZ8AXFfnAqBW3VJfQwmBViUGbIQYuNWJC4TSSwnszgL9Ze85BRCJ8MJRszlPNM08sYcxYM4p42zsJy4YVijs3jf3DZORX68motyHHVubnA3PoHLFA0fkxM0oO",
+  mission: "/about3.png",
   teamLead:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCYIxT6I2I941Knk9mD3fPhD-qG_8vQmGCyQ01is2wODlzWjm-UHfY0jMnfRQlcQBSq-wlZcnAuPn9tYgvoZQPdfoo8t4xTeap6xvKZM1VdbiQ3C7XT-T4xg4I-5iO3-be7CbuyaRXuP-YDkoIti3z1638kxANEp0WqsNDY3Z5QVFBoZrKvzGqbya-E3R0adPfLfveGnfix_AgFKIUrRcvMbHhlW7GWw8Cu47mjREFsEGjS1Yb3ZtP1T6uPRL9y-l6JQli6hiP-TI-8",
   teamA:
@@ -28,7 +27,7 @@ const credentialPartners = [
 export default function AboutPage() {
   return (
     <SiteShell currentPath="/about">
-      <section className="relative min-h-[100vh] overflow-hidden bg-[var(--color-surface-container-low)]">
+      <section className="relative min-h-[620px] overflow-hidden bg-[var(--color-surface-container-low)]">
         <Image
           src={aboutImages.hero}
           alt="Beklac highlands landscape"
@@ -39,7 +38,7 @@ export default function AboutPage() {
         />
         <div className="absolute inset-0 bg-black/20" />
 
-        <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 min-h-[100vh]">
+        <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 min-h-[620px]">
           <div className="max-w-3xl">
             <h1 className="font-headline text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
               {aboutContent.heroTitle}

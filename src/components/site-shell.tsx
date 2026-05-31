@@ -97,7 +97,7 @@ function MobileMenu({
             })}
 
             <Link
-              href="/order"
+              href="/contact"
               className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-[var(--color-primary)] px-4 py-3 font-headline text-sm font-bold text-white">
               Order Now
             </Link>
@@ -191,15 +191,15 @@ export default function SiteShell({
               })}
             </nav>
 
-            <button
-              type="button"
+            <Link
+              href="/contact"
               className={`hidden md:inline-flex rounded-full px-5 py-2.5 font-headline text-sm font-bold shadow-lg transition hover:scale-[1.02] ${
                 headerActive
                   ? "bg-[var(--color-primary)] text-white shadow-blue-900/20"
                   : "bg-white text-[var(--color-primary)] shadow-black/10 hover:bg-white/90"
               }`}>
               Order Now
-            </button>
+            </Link>
 
             {/* Mobile hamburger */}
             <MobileMenu
