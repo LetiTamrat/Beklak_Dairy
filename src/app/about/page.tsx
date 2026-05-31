@@ -28,7 +28,7 @@ const credentialPartners = [
 export default function AboutPage() {
   return (
     <SiteShell currentPath="/about">
-      <section className="relative min-h-[620px] overflow-hidden bg-[var(--color-surface-container-low)]">
+      <section className="relative min-h-[100vh] overflow-hidden bg-[var(--color-surface-container-low)]">
         <Image
           src={aboutImages.hero}
           alt="Beklac highlands landscape"
@@ -39,7 +39,7 @@ export default function AboutPage() {
         />
         <div className="absolute inset-0 bg-black/20" />
 
-        <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 min-h-[620px]">
+        <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 min-h-[100vh]">
           <div className="max-w-3xl">
             <h1 className="font-headline text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
               {aboutContent.heroTitle}

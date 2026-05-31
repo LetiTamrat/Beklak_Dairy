@@ -15,7 +15,7 @@ const communityImages = {
 export default function CommunityCSRPage() {
   return (
     <SiteShell currentPath="/community-csr">
-      <section className="relative min-h-[620px] overflow-hidden">
+      <section className="relative min-h-[100vh] overflow-hidden">
         <Image
           src={communityImages.hero}
           alt="Community and landscape panorama"
@@ -120,25 +120,6 @@ export default function CommunityCSRPage() {
                 </p>
               </article>
             ))}
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <div className="flex items-center gap-6 rounded-full border border-white/20 bg-black/20 px-8 py-4">
-              <div className="relative h-14 w-24 opacity-80">
-                <Image
-                  src={communityImages.nema}
-                  alt="NEMA inspired certification mark"
-                  fill
-                  className="object-contain"
-                  sizes="96px"
-                />
-              </div>
-              <div className="h-8 w-px bg-white/20" />
-              <p className="text-sm text-blue-100">
-                Environmental compliance references in design mock, pending
-                final policy copy.
-              </p>
-            </div>
           </div>
         </div>
       </section>

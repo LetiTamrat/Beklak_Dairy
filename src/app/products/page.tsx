@@ -15,7 +15,7 @@ export default function ProductsPage() {
   return (
     <SiteShell currentPath="/products">
       {/* HERO SECTION */}
-      <section className="relative min-h-[580px] overflow-hidden">
+      <section className="relative min-h-[100vh] overflow-hidden">
         <Image
           src={productsImages.hero}
           alt="Beklac dairy cattle landscape"
@@ -27,7 +27,7 @@ export default function ProductsPage() {
         <div className="absolute inset-0 bg-black/30" />
 
         {/* HERO CONTENT */}
-        <div className="relative mx-auto flex min-h-[580px] w-full max-w-7xl items-center px-6 py-20 md:py-28">
+        <div className="relative mx-auto flex min-h-[100vh] w-full max-w-7xl items-center px-6 py-20 md:py-28">
           <div className="max-w-3xl">
             <h1 className="font-headline text-5xl font-extrabold leading-[1.04] tracking-tight text-white md:text-7xl">
               {productsContent.heroTitle}
@@ -40,8 +40,30 @@ export default function ProductsPage() {
       </section>
 
       {/* SINGLE PRODUCT DISPLAY - MATCHING HOMEPAGE */}
-      <section className="bg-[var(--color-surface)] py-28 relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="relative overflow-hidden py-28">
+        <div className="absolute inset-0">
+          <Image
+            src="/bg.png"
+            alt="Nutritious cultured products background"
+            fill
+            className="object-cover object-center"
+            aria-hidden
+            sizes="100vw"
+          />
+        </div>
+
+        <div
+          className="hidden md:block pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0.98) 18%, rgba(255,255,255,0.92) 34%, rgba(255,255,255,0.72) 52%, rgba(255,255,255,0.28) 72%, rgba(255,255,255,0) 100%)",
+          }}
+        />
+
+        {/* Mobile-friendly gradient/background for stacked layout */}
+        <div className="absolute inset-y-0 right-0 w-1/2 md:hidden pointer-events-none bg-gradient-to-l from-white to-transparent" />
+
+        <div className="relative mx-auto max-w-7xl px-6">
           <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
             {/* LEFT: PRODUCT IMAGE */}
             <div className="relative mx-auto flex h-full min-h-[620px] w-full max-w-[380px] items-start justify-center self-start justify-self-center -mt-4 md:-mt-8 md:max-w-[380px]">
@@ -56,7 +78,7 @@ export default function ProductsPage() {
             </div>
 
             {/* RIGHT: PRODUCT DETAILS */}
-            <div className="flex flex-col">
+            <div className="flex flex-col bg-white/95 md:bg-transparent rounded-[1.5rem] md:rounded-[2.5rem] px-4 py-6 md:px-8 md:py-10">
               <h2 className="mt-2 font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
                 Nutritious Cultured Products
               </h2>

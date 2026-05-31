@@ -288,9 +288,6 @@ export default function SiteShell({
 
         {/* Copyright overlay on the grass */}
         <div className="absolute bottom-6 left-0 z-40 flex w-full items-center justify-center gap-4">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#fbfaf6] text-xs font-bold text-[#081404] shadow-inner">
-            N
-          </span>
           <span className="text-xs font-medium text-[#efe6d8] drop-shadow-md">
             © {new Date().getFullYear()} {companyProfile.name}. All rights
             reserved.

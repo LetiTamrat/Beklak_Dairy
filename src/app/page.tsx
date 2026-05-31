@@ -20,17 +20,20 @@ const homeImages = {
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBxziL95quEk-fSuFRJ4Uu4ONHlqXyCXEEc9rUomfFIb_52ajI6iTDM8-qVOE9UJpa9ffuocjy6SeU4pPzMTLMWn-wty8ZTgqaKcaB0tLzqKyIiwkI_22zNE4ch4_AnhZb6j0EWyvZD85R5gU_oWHSslLGl3lHGefXkxO6ciI_bAn2OuHbQpqTvDyNUn2ilgok3m3dRUz9RlhOlXuYTmNzDjYT2bM7imnq6KCIgRgT5Yd5JVRxHoP8AzpeD8Y6_saYmNeTxLQJK32xS",
 };
 
-// Only two images cycling to prevent the duplicate image3 issue
-const loadingHeroImages = [
-  { src: "/image3.jpg", alt: "Beklac Dairy cows in a green pasture" },
-  { src: "/image4.jpg", alt: "Beklac Dairy fresh produce" },
+const heroImages = [
+  { src: "/image3.jpg", alt: "Beklac Dairy farm landscape" },
+  { src: "/image8.jpg", alt: "Beklac Dairy livestock and pasture" },
+  { src: "/image7.jpg", alt: "Beklac Dairy product showcase" },
+  { src: "/image1.jpg", alt: "Beklac Dairy dairy processing scene" },
+  { src: "/image4.jpg", alt: "Beklac Dairy fresh dairy display" },
+  { src: "/image6.jpg", alt: "Beklac Dairy branded dairy imagery" },
 ];
 
-const qualityCards = [
-  { src: "/strict-hygine.png", title: "Strict Hygiene" },
-  { src: "/quality-testing.png", title: "Quality Testing" },
-  { src: "/food-safety.png", title: "Food Safety" },
-  { src: "/realible-distribution.png", title: "Reliable Distribution" },
+const trustCards = [
+  { title: "Strict Hygiene" },
+  { title: "Quality Testing" },
+  { title: "Food Safety" },
+  { title: "Reliable Distribution" },
 ];
 
 const credentialPartners = [
@@ -58,23 +61,15 @@ function ArrowIcon() {
 }
 
 export default function HomePage() {
-  const [activeHeroVideo, setActiveHeroVideo] = useState<1 | 2>(1);
-  const [shouldLoadHeroVideos, setShouldLoadHeroVideos] = useState(false);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [activeHeroImageIndex, setActiveHeroImageIndex] = useState(0);
+  const [isHeroReady, setIsHeroReady] = useState(false);
 
-  // Index into loadingHeroImages (0, 1)
-  const [activeLoadingImageIndex, setActiveLoadingImageIndex] = useState(0);
-
-  const [heroDisplayDurationMs, setHeroDisplayDurationMs] = useState(8000);
-  const [secondHeroDisplayDurationMs, setSecondHeroDisplayDurationMs] =
-    useState(20000);
+  // Show each hero slide for the same professional duration (10s)
+  const heroDisplayDurationMs = 10000;
 
   const heroSlideDurationMs = 900;
-  const firstHeroVideoRef = useRef<HTMLVideoElement | null>(null);
-  const secondHeroVideoRef = useRef<HTMLVideoElement | null>(null);
   const heroTransitionTimeoutRef = useRef<number | null>(null);
   const heroCycleTimeoutRef = useRef<number | null>(null);
-  const heroLoadingImageTimeoutRef = useRef<number | null>(null);
 
   const clearHeroTimeout = (timeoutRef: { current: number | null }) => {
     if (timeoutRef.current !== null) {
@@ -83,91 +78,52 @@ export default function HomePage() {
     }
   };
 
-  const startHeroTransition = useCallback((nextVideo: 1 | 2) => {
+  const startHeroTransition = useCallback((nextIndex: number) => {
     clearHeroTimeout(heroTransitionTimeoutRef);
-    setActiveHeroVideo(nextVideo);
+    setActiveHeroImageIndex(nextIndex);
   }, []);
 
-  // Delay video loading slightly so the page paint + LCP image can finish first
+  // Delay the hero loop slightly so the page paint + LCP image can finish first
   useEffect(() => {
-    const loadVideosTimeout = window.setTimeout(() => {
-      setShouldLoadHeroVideos(true);
+    const loadHeroTimeout = window.setTimeout(() => {
+      setIsHeroReady(true);
     }, 200);
 
     return () => {
-      window.clearTimeout(loadVideosTimeout);
+      window.clearTimeout(loadHeroTimeout);
       clearHeroTimeout(heroTransitionTimeoutRef);
       clearHeroTimeout(heroCycleTimeoutRef);
-      clearHeroTimeout(heroLoadingImageTimeoutRef);
     };
   }, []);
 
-  // Cycle through loading images every ~2.4 s while videos haven't actually started playing
+  // Cycle through the hero images in a loop using the same slide timing as the original hero.
   useEffect(() => {
-    if (isVideoPlaying) {
-      clearHeroTimeout(heroLoadingImageTimeoutRef);
-      return;
-    }
-
-    clearHeroTimeout(heroLoadingImageTimeoutRef);
-    heroLoadingImageTimeoutRef.current = window.setTimeout(() => {
-      setActiveLoadingImageIndex(
-        (prev) => (prev + 1) % loadingHeroImages.length,
-      );
-      heroLoadingImageTimeoutRef.current = null;
-    }, 2400);
-
-    return () => clearHeroTimeout(heroLoadingImageTimeoutRef);
-  }, [activeLoadingImageIndex, isVideoPlaying]);
-
-  // After video 2 finishes, loop back to video 1
-  useEffect(() => {
-    if (activeHeroVideo !== 2) {
-      clearHeroTimeout(heroCycleTimeoutRef);
+    if (!isHeroReady) {
       return;
     }
 
     clearHeroTimeout(heroCycleTimeoutRef);
     heroCycleTimeoutRef.current = window.setTimeout(() => {
-      startHeroTransition(1);
+      startHeroTransition((activeHeroImageIndex + 1) % heroImages.length);
       heroCycleTimeoutRef.current = null;
-    }, secondHeroDisplayDurationMs);
+    }, heroDisplayDurationMs);
 
     return () => clearHeroTimeout(heroCycleTimeoutRef);
-  }, [activeHeroVideo, secondHeroDisplayDurationMs, startHeroTransition]);
-
-  // Play / pause the correct video on transition
-  useEffect(() => {
-    const activeVideo =
-      activeHeroVideo === 1
-        ? firstHeroVideoRef.current
-        : secondHeroVideoRef.current;
-    const inactiveVideo =
-      activeHeroVideo === 1
-        ? secondHeroVideoRef.current
-        : firstHeroVideoRef.current;
-
-    if (inactiveVideo) {
-      inactiveVideo.pause();
-    }
-
-    if (activeVideo) {
-      activeVideo.currentTime = 0;
-      void activeVideo.play().catch(() => {
-        // Browsers can briefly block autoplay during the handoff.
-      });
-    }
-  }, [activeHeroVideo, shouldLoadHeroVideos]);
+  }, [
+    activeHeroImageIndex,
+    heroDisplayDurationMs,
+    isHeroReady,
+    startHeroTransition,
+  ]);
 
   return (
-    <SiteShell currentPath="/" forceDarkNavText={activeHeroVideo === 2}>
+    <SiteShell currentPath="/">
       {/* ─── HERO SECTION ─────────────────────────────────────────── */}
       <section className="relative min-h-[100vh] overflow-hidden">
         {/* ── BACKGROUND LAYER (z-0) ── */}
         <div className="absolute inset-0 z-0 bg-black">
-          {/* ALWAYS RENDER IMAGES (Permanent Fallback/Poster underneath videos) */}
-          {loadingHeroImages.map((img, index) => {
-            const diff = index - activeLoadingImageIndex;
+          {heroImages.map((img, index) => {
+            const diff = index - activeHeroImageIndex;
             let translateX = "100%";
             if (diff === 0) translateX = "0%";
             else if (diff < 0) translateX = "-100%";
@@ -183,77 +139,12 @@ export default function HomePage() {
                 className="object-cover object-center"
                 style={{
                   transform: `translateX(${translateX})`,
-                  transition: "transform 1000ms cubic-bezier(0.22, 1, 0.36, 1)",
-                  zIndex: index === activeLoadingImageIndex ? 2 : 1,
+                  transition: `transform ${heroSlideDurationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                  zIndex: index === activeHeroImageIndex ? 2 : 1,
                 }}
               />
             );
           })}
-
-          {/* VIDEOS LAYER (z-[5]) - Fades in once playing, rests over the images */}
-          <div
-            className="absolute inset-0 z-[5]"
-            style={{
-              opacity: isVideoPlaying ? 1 : 0,
-              transition: "opacity 600ms ease-in-out",
-            }}>
-            {shouldLoadHeroVideos && (
-              <>
-                <video
-                  ref={firstHeroVideoRef}
-                  src="/video/cow-video.mp4"
-                  autoPlay={activeHeroVideo === 1}
-                  muted
-                  playsInline
-                  preload={activeHeroVideo === 1 ? "metadata" : "none"}
-                  aria-hidden="true"
-                  onPlaying={() => setIsVideoPlaying(true)}
-                  onLoadedMetadata={() => {
-                    const dur = firstHeroVideoRef.current?.duration;
-                    if (dur && Number.isFinite(dur)) {
-                      setHeroDisplayDurationMs(Math.round(dur * 1000));
-                    }
-                  }}
-                  onEnded={() => startHeroTransition(2)}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  style={{
-                    transform:
-                      activeHeroVideo === 1
-                        ? "translateX(0) scale(1.04)"
-                        : "translateX(-100%) scale(1)",
-                    transition: `transform ${heroSlideDurationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-                  }}
-                />
-
-                <video
-                  ref={secondHeroVideoRef}
-                  src="/video/cow-video2.mov"
-                  autoPlay={activeHeroVideo === 2}
-                  muted
-                  playsInline
-                  preload={activeHeroVideo === 2 ? "metadata" : "none"}
-                  aria-hidden="true"
-                  onPlaying={() => setIsVideoPlaying(true)}
-                  onLoadedMetadata={() => {
-                    const dur = secondHeroVideoRef.current?.duration;
-                    if (dur && Number.isFinite(dur)) {
-                      setSecondHeroDisplayDurationMs(Math.round(dur * 1000));
-                    }
-                  }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  style={{
-                    transform:
-                      activeHeroVideo === 2
-                        ? "translateX(0) scale(1.04)"
-                        : "translateX(100%) scale(1)",
-                    transition: `transform ${heroSlideDurationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-                  }}
-                />
-              </>
-            )}
-          </div>
-
-          {/* overlay removed so videos show without tint or shadow */}
         </div>
 
         {/* ── HERO CONTENT (z-20 — always above background + overlay) ── */}
@@ -359,8 +250,30 @@ export default function HomePage() {
       </section>
 
       {/* ─── PRODUCTS SECTION ─────────────────────────────────────── */}
-      <section className="bg-[var(--color-surface)] py-28 relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="relative overflow-hidden py-28">
+        <div className="absolute inset-0">
+          <Image
+            src="/bg.png"
+            alt="Nutritious cultured products background"
+            fill
+            className="object-cover object-center"
+            aria-hidden
+            sizes="100vw"
+          />
+        </div>
+
+        <div
+          className="hidden md:block pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0.98) 18%, rgba(255,255,255,0.92) 34%, rgba(255,255,255,0.72) 52%, rgba(255,255,255,0.28) 72%, rgba(255,255,255,0) 100%)",
+          }}
+        />
+
+        {/* Mobile-friendly gradient/background for stacked layout */}
+        <div className="absolute inset-y-0 right-0 w-1/2 md:hidden pointer-events-none bg-gradient-to-l from-white to-transparent" />
+
+        <div className="relative mx-auto max-w-7xl px-6">
           <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-start">
             {/* LEFT: PRODUCT IMAGE */}
             <div className="relative mx-auto flex h-full min-h-[620px] w-full max-w-[380px] items-start justify-center self-start justify-self-center -mt-4 md:-mt-8 md:max-w-[380px]">
@@ -375,7 +288,7 @@ export default function HomePage() {
             </div>
 
             {/* RIGHT: PRODUCT DETAILS */}
-            <div className="flex flex-col">
+            <div className="flex flex-col bg-white/95 md:bg-transparent rounded-[1.5rem] md:rounded-[2.5rem] px-4 py-6 md:px-8 md:py-10">
               <h2 className="mt-2 font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
                 Nutritious Cultured Products
               </h2>
@@ -480,7 +393,7 @@ export default function HomePage() {
       </section>
 
       {/* ─── WHY CUSTOMERS TRUST BEKLAC ──────────────────────────── */}
-      <section className="relative py-20">
+      <section className="relative overflow-hidden py-20">
         {/* Background image */}
         <div className="absolute inset-0">
           <Image
@@ -502,32 +415,16 @@ export default function HomePage() {
             From sourcing and testing to packaging and delivery, our quality
             standards are built into every product line.
           </p>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {qualityCards.map((card) => (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {trustCards.map((card) => (
               <div
                 key={card.title}
-                className="relative mx-2 overflow-hidden rounded-2xl bg-white/95 shadow-xl transition-transform duration-300 hover:-translate-y-2">
-                <div className="relative h-56 w-full bg-white">
-                  <div className="relative h-full w-full">
-                    <Image
-                      src={card.src}
-                      alt={card.title}
-                      fill
-                      className="object-cover object-center rounded-t-2xl"
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                    />
+                className="flex min-h-[110px] items-center justify-center rounded-2xl bg-[var(--color-surface-container-low)] px-4 py-6 text-center shadow-sm">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+                    ✓
                   </div>
-
-                  <div className="absolute left-1/2 -bottom-6 -translate-x-1/2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md">
-                    <span className="text-[var(--color-primary)] font-bold">
-                      ✓
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-8 pb-6 text-center">
-                  <h3 className="font-headline font-extrabold text-[var(--color-primary)] text-sm">
+                  <h3 className="font-headline text-sm font-extrabold text-[var(--color-primary)]">
                     {card.title}
                   </h3>
                 </div>
