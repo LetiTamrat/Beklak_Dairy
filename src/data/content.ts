@@ -185,7 +185,7 @@ export const contactContent = {
   heroTitle: "Talk to Beklac Dairy",
   heroSubtitle:
     "For product inquiries, distribution discussions, or partnership opportunities, our team is ready to help.",
-  officeHint: "Tulefa, in the green highlands where Oromia and Amhara meet.",
+  officeHint: "Tulefa, North Shewa",
   email: "Info@beklacdairy.com",
   phone: "+251 990179977",
   contactSource: "fallback-mock" as CopySource,
