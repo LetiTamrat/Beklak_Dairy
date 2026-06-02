@@ -186,7 +186,7 @@ export const contactContent = {
   heroSubtitle:
     "For product inquiries, distribution discussions, or partnership opportunities, our team is ready to help.",
   officeHint: "Tulefa, North Shewa",
-  email: "Info@beklacdairy.com",
+  email: "info@BeklacDairy.com",
   phone: "+251 990179977",
   contactSource: "fallback-mock" as CopySource,
 };
