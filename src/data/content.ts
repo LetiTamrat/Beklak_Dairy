@@ -31,6 +31,7 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/products", label: "Products" },
+  { href: "/news", label: "News" },
   { href: "/community-csr", label: "Community & CSR" },
   { href: "/contact", label: "Contact" },
 ];
@@ -85,6 +86,16 @@ export const aboutContent = {
     "What started as a focused quality initiative has grown into a trusted dairy operation supporting healthier communities through safe and nutritious products.",
   story:
     "At Beklac Dairy, we are dedicated to producing high-quality, fresh, and nutritious dairy products that support healthy living. We collect the finest raw milk, process it with modern methods, and deliver products you can trust every day.",
+  ceoMessage: {
+    name: "Tewodros Zewde",
+    role: "Chief Executive Officer",
+    paragraphs: [
+      "In 1990 E.C. (1997/1998 G.C.), Tewodros Zewde met a Dutch Christian businessman in Addis Ababa at the Sodere Recreation Center, now known as the Sodere Resort Hotel. The Dutch investor explained that he was engaged in agriculture at a place called Genesis Farms in Debre Zeyit, and he invited Tewodros to move from Sodere to a location called Alema Farms, also in Debre Zeyit.",
+      "While working at Genesis Farms, Tewodros was granted a foreign scholarship in Science and Technology. He traveled to China, where he studied animal breeding, milk processing, storage, and distribution, before returning to his home country.",
+      "Equipped with this knowledge and with the assistance of the owners of Genesis Farms, he established Holland Dairy. However, due to a lack of sufficient capital, he offered shares to two other Dutch investors. After working as a co-owner and manager of Holland Dairy, he eventually sold all of his shares and established the current Beklac Dairy.",
+      "In the meantime, he traveled privately to various European countries to gain extensive experience in the dairy sector. Today, he is making a strong effort at Beklac Dairy to produce higher-quality products and make them accessible and affordable to the entire community.",
+    ],
+  },
   missionPoints: [
     "Deliver high-quality dairy products that meet customer needs.",
     "Support local farmers and strengthen the agricultural community.",
@@ -115,6 +126,27 @@ export const productsContent = {
   heroTitle: "Dairy Products Crafted with Care",
   heroSubtitle:
     "From fresh milk to cultured and cream-based products, Beklac Dairy delivers dependable quality, nutrition, and taste.",
+  process: {
+    body: "Fresh milk is collected from trusted local dairy farms and carefully pasteurized and processed in Beklac Dairy. Once the desired texture and taste are achieved, the yogurt is cooled to preserve its freshness and finally packed under hygienic conditions, ready to enjoy.",
+    steps: [
+      {
+        title: "Collect",
+        body: "Fresh milk arrives from trusted local dairy farms.",
+      },
+      {
+        title: "Process",
+        body: "The milk is carefully pasteurized and processed at Beklac Dairy.",
+      },
+      {
+        title: "Cool",
+        body: "Yogurt is cooled once the desired texture and taste are achieved.",
+      },
+      {
+        title: "Pack",
+        body: "Products are packed hygienically and prepared for customers.",
+      },
+    ],
+  },
   categories: [
     "All Products",
     "Fresh Milk",
@@ -181,6 +213,32 @@ export const communityContent = {
   ],
 };
 
+export const newsContent = {
+  heroTitle: "News",
+  heroSubtitle:
+    "Follow Beklac Dairy updates on production milestones, partners, customer feedback, community work, and new products.",
+  updateTopics: [
+    "Production milestones",
+    "New customers",
+    "Supermarket partners",
+    "Consumer feedback",
+    "CSR and community work",
+    "New products",
+  ],
+  posts: [
+    {
+      title: "Beklac Dairy Officially Launches First Production!",
+      date: "June 1, 2026",
+      dateTime: "2026-06-01",
+      image: "/image1.jpg",
+      excerpt:
+        "Beklac Dairy has successfully produced its very first product and is beginning distribution to customers across the community.",
+      content:
+        "We are thrilled to announce that our very first product was successfully produced on June 1, 2026! Beklac Dairy products are now rolling out and we are starting distribution to supermarkets, hotels, restaurants, and local shops to ensure everyone has easy access to our fresh, high-quality dairy. Stay tuned for more updates as we expand to a location near you!",
+    },
+  ],
+};
+
 export const contactContent = {
   heroTitle: "Talk to Beklac Dairy",
   heroSubtitle:
@@ -189,4 +247,9 @@ export const contactContent = {
   email: "info@BeklacDairy.com",
   phone: "+251 990179977",
   contactSource: "fallback-mock" as CopySource,
+};
+
+export const newsletterContent = {
+  title: "STAY UPDATED WITH BEKLAC DAIRY",
+  body: "Subscribe to our newsletter to receive updates on new product launches, supermarket availability, and community news.",
 };

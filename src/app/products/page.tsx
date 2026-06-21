@@ -147,6 +147,40 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      {/* PROCESS SECTION */}
+      <section className="bg-white py-20">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <h2 className="mt-3 font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
+              Our Process
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-[var(--color-on-surface-variant)]">
+              {productsContent.process.body}
+            </p>
+          </div>
+
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {productsContent.process.steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="rounded-xl border border-[var(--color-outline-variant)]/35 bg-[var(--color-surface-container-lowest)] p-6 shadow-sm">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] font-headline text-sm font-extrabold text-white">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-headline text-2xl font-bold text-[var(--color-primary)]">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--color-on-surface-variant)]">
+                  {step.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* WHY CHOOSE SECTION */}
       <section className="bg-[var(--color-surface-container-low)] py-20">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 md:grid-cols-2 items-stretch">

@@ -3,9 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import type { ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 
-import { companyProfile, contactContent, navLinks } from "@/data/content";
+import {
+  companyProfile,
+  contactContent,
+  navLinks,
+  newsletterContent,
+} from "@/data/content";
 
 type SiteShellProps = {
   currentPath: string;
@@ -41,7 +46,7 @@ function MobileMenu({
         onClick={() => setOpen((s) => !s)}
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="md:hidden inline-flex items-center justify-center rounded-lg p-2 hover:bg-black/10">
+        className="inline-flex items-center justify-center rounded-lg p-2 hover:bg-black/10 lg:hidden">
         <svg
           className={`h-6 w-6 transition-colors duration-200 ${
             // If the menu is open, we generally want a dark icon. If not, base it on scroll state.
@@ -71,7 +76,7 @@ function MobileMenu({
       </button>
 
       <div
-        className={`absolute top-full left-0 right-0 z-50 md:hidden ${open ? "block" : "hidden"}`}>
+        className={`absolute top-full left-0 right-0 z-50 lg:hidden ${open ? "block" : "hidden"}`}>
         <div className="bg-white/95 backdrop-blur-md border-t border-white/60 px-4 py-4">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => {
@@ -105,6 +110,56 @@ function MobileMenu({
         </div>
       </div>
     </>
+  );
+}
+
+function NewsletterSignup() {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitted(true);
+    setEmail("");
+  };
+
+  return (
+    <div className="space-y-4 md:pt-8">
+      <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
+        {newsletterContent.title}
+      </h4>
+      <p className="max-w-sm text-[11px] font-light leading-relaxed text-black">
+        {newsletterContent.body}
+      </p>
+
+      <form className="space-y-3" onSubmit={handleSubmit}>
+        <label className="sr-only" htmlFor="newsletter-email">
+          Email Address
+        </label>
+        <input
+          id="newsletter-email"
+          type="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            setSubmitted(false);
+          }}
+          placeholder="Email Address"
+          required
+          className="w-full rounded-xl border border-[var(--color-outline-variant)]/45 bg-white px-4 py-3 text-sm text-[var(--color-on-surface)] outline-none transition placeholder:text-[var(--color-on-surface-variant)]/65 focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10"
+        />
+        <button
+          type="submit"
+          className="w-full rounded-full bg-[var(--color-primary)] px-5 py-3 font-headline text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-[var(--color-primary-container)]">
+          Subscribe
+        </button>
+        {submitted && (
+          <p className="text-[11px] font-medium leading-relaxed text-[var(--color-secondary)]">
+            Thank you for subscribing.
+          </p>
+        )}
+      </form>
+    </div>
   );
 }
 
@@ -155,7 +210,7 @@ export default function SiteShell({
           {/* Right side: nav + actions */}
           <div className="flex items-center gap-4 md:gap-8 lg:gap-12">
             <nav
-              className="hidden md:flex items-center gap-6"
+              className="hidden items-center gap-4 lg:flex xl:gap-6"
               aria-label="Primary navigation">
               {navLinks.map((link) => {
                 const active = isActivePath(currentPath, link.href);
@@ -193,7 +248,7 @@ export default function SiteShell({
 
             <Link
               href="/contact"
-              className={`hidden md:inline-flex rounded-full px-5 py-2.5 font-headline text-sm font-bold shadow-lg transition hover:scale-[1.02] ${
+              className={`hidden rounded-full px-5 py-2.5 font-headline text-sm font-bold shadow-lg transition hover:scale-[1.02] lg:inline-flex ${
                 headerActive
                   ? "bg-[var(--color-primary)] text-white shadow-blue-900/20"
                   : "bg-white text-[var(--color-primary)] shadow-black/10 hover:bg-white/90"
@@ -216,7 +271,7 @@ export default function SiteShell({
 
       {/* --- UPDATED CREATIVE GRASS FOOTER --- */}
       <footer className="relative mt-16 overflow-hidden bg-[#fbfaf6] pt-24 text-[#333333]">
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-[1.2fr_0.9fr_0.9fr] md:items-start">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-[1.05fr_0.72fr_0.78fr_1.15fr] md:items-start">
           {/* Column 1: Logo & Summary */}
           <div className="max-w-[230px] space-y-6">
             <Link href="/" className="inline-flex items-start">
@@ -269,6 +324,8 @@ export default function SiteShell({
               <p>{contactContent.phone}</p>
             </div>
           </div>
+
+          <NewsletterSignup />
         </div>
 
         {/* --- The Grass Layer --- */}
