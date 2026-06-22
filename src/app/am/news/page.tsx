@@ -40,10 +40,10 @@ export default function AmharicNewsPage() {
             </h2>
           </div>
 
-          <div className="grid items-stretch gap-8 lg:grid-cols-[1.12fr_0.88fr]">
+          <div className="grid items-start gap-8 lg:grid-cols-[1.12fr_0.88fr]">
             <article
               id="first-production"
-              className="flex h-full flex-col rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20 md:p-12">
+              className="flex flex-col rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20 md:p-12">
               <div className="grid gap-7 md:grid-cols-[7rem_1fr] md:items-start">
                 <div className="w-fit border-l-4 border-[var(--color-secondary)] bg-[var(--color-surface-container-low)] px-5 py-4 text-[var(--color-primary)] md:w-full">
                   <time
@@ -84,19 +84,21 @@ export default function AmharicNewsPage() {
               </div>
             </article>
 
-            <aside className="flex h-full flex-col rounded-[2rem] bg-[var(--color-primary)] p-8 text-white shadow-lg md:p-10">
-              <h2 className="font-headline text-3xl font-extrabold leading-tight md:text-4xl">
-                {newsContent.updatesTitle}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-blue-100">
-                {featuredPost.excerpt}
-              </p>
+            <aside className="self-start rounded-[2rem] bg-[var(--color-primary)] p-7 text-white shadow-lg md:p-8">
+              <div>
+                <h2 className="font-headline text-3xl font-extrabold leading-tight md:text-4xl">
+                  {newsContent.updatesTitle}
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-blue-100">
+                  {featuredPost.excerpt}
+                </p>
+              </div>
 
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-6 space-y-3">
                 {newsContent.updateTopics.map((topic) => (
                   <li
                     key={topic}
-                    className="border-b border-white/20 pb-4 text-sm leading-relaxed text-blue-100 last:border-b-0 last:pb-0">
+                    className="border-b border-white/20 pb-3 text-sm leading-relaxed text-blue-100 last:border-b-0 last:pb-0">
                     {topic}
                   </li>
                 ))}
