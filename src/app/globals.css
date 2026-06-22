@@ -35,6 +35,12 @@ body {
   font-family: var(--font-work-sans), sans-serif;
 }
 
+.font-amharic,
+.font-amharic .font-headline,
+.font-amharic .font-label {
+  font-family: var(--font-noto-ethiopic), var(--font-inter), sans-serif;
+}
+
 .glass-panel {
   background: color-mix(in srgb, var(--color-surface) 78%, transparent);
   backdrop-filter: blur(18px);

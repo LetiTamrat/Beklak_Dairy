@@ -11,31 +11,80 @@ import {
   navLinks,
   newsletterContent,
 } from "@/data/content";
+import { amharicContent } from "@/data/amharic-content";
+
+type Locale = "en" | "am";
 
 type SiteShellProps = {
   currentPath: string;
   children: ReactNode;
   forceDarkNavText?: boolean;
+  locale?: Locale;
 };
 
 function isActivePath(currentPath: string, href: string) {
-  if (href === "/") {
-    return currentPath === "/";
+  if (href === "/" || href === "/am") {
+    return currentPath === href;
   }
 
   return currentPath.startsWith(href);
 }
+
+function getEnglishRoutePath(currentPath: string) {
+  if (currentPath === "/am") {
+    return "/";
+  }
+
+  if (currentPath.startsWith("/am/")) {
+    return currentPath.slice(3);
+  }
+
+  return currentPath;
+}
+
+function getLanguageHref(currentPath: string, locale: Locale) {
+  const englishRoutePath = getEnglishRoutePath(currentPath);
+
+  if (locale === "am") {
+    return englishRoutePath;
+  }
+
+  return englishRoutePath === "/" ? "/am" : `/am${englishRoutePath}`;
+}
+
+const englishShellContent = {
+  skipToContent: "Skip to main content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  orderNow: "Order Now",
+  languageLabel: "አማ",
+  quickLinks: "QUICK LINKS",
+  contact: "CONTACT",
+  rights: "All rights reserved.",
+};
 
 function MobileMenu({
   navLinks,
   currentPath,
   headerActive,
   forceDarkNavText,
+  orderHref,
+  orderLabel,
+  languageHref,
+  languageLabel,
+  openMenuLabel,
+  closeMenuLabel,
 }: {
   navLinks: { href: string; label: string }[];
   currentPath: string;
   headerActive: boolean;
   forceDarkNavText: boolean;
+  orderHref: string;
+  orderLabel: string;
+  languageHref: string;
+  languageLabel: string;
+  openMenuLabel: string;
+  closeMenuLabel: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -45,7 +94,7 @@ function MobileMenu({
         type="button"
         onClick={() => setOpen((s) => !s)}
         aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? closeMenuLabel : openMenuLabel}
         className="inline-flex items-center justify-center rounded-lg p-2 hover:bg-black/10 lg:hidden">
         <svg
           className={`h-6 w-6 transition-colors duration-200 ${
@@ -102,9 +151,17 @@ function MobileMenu({
             })}
 
             <Link
-              href="/contact"
+              href={languageHref}
+              onClick={() => setOpen(false)}
+              className="mt-2 inline-flex w-full items-center justify-center rounded-full border border-[var(--color-primary)]/30 bg-white px-4 py-3 font-headline text-sm font-bold text-[var(--color-primary)]">
+              {languageLabel}
+            </Link>
+
+            <Link
+              href={orderHref}
+              onClick={() => setOpen(false)}
               className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-[var(--color-primary)] px-4 py-3 font-headline text-sm font-bold text-white">
-              Order Now
+              {orderLabel}
             </Link>
           </div>
         </div>
@@ -113,7 +170,17 @@ function MobileMenu({
   );
 }
 
-function NewsletterSignup() {
+function NewsletterSignup({
+  copy,
+}: {
+  copy: {
+    title: string;
+    body: string;
+    placeholder?: string;
+    button?: string;
+    success?: string;
+  };
+}) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -126,15 +193,15 @@ function NewsletterSignup() {
   return (
     <div className="space-y-4 md:pt-8">
       <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
-        {newsletterContent.title}
+        {copy.title}
       </h4>
       <p className="max-w-sm text-[11px] font-light leading-relaxed text-black">
-        {newsletterContent.body}
+        {copy.body}
       </p>
 
       <form className="space-y-3" onSubmit={handleSubmit}>
         <label className="sr-only" htmlFor="newsletter-email">
-          Email Address
+          {copy.placeholder || "Email Address"}
         </label>
         <input
           id="newsletter-email"
@@ -144,18 +211,18 @@ function NewsletterSignup() {
             setEmail(event.target.value);
             setSubmitted(false);
           }}
-          placeholder="Email Address"
+          placeholder={copy.placeholder || "Email Address"}
           required
           className="w-full rounded-xl border border-[var(--color-outline-variant)]/45 bg-white px-4 py-3 text-sm text-[var(--color-on-surface)] outline-none transition placeholder:text-[var(--color-on-surface-variant)]/65 focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10"
         />
         <button
           type="submit"
           className="w-full rounded-full bg-[var(--color-primary)] px-5 py-3 font-headline text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-[var(--color-primary-container)]">
-          Subscribe
+          {copy.button || "Subscribe"}
         </button>
         {submitted && (
           <p className="text-[11px] font-medium leading-relaxed text-[var(--color-secondary)]">
-            Thank you for subscribing.
+            {copy.success || "Thank you for subscribing."}
           </p>
         )}
       </form>
@@ -167,8 +234,21 @@ export default function SiteShell({
   currentPath,
   children,
   forceDarkNavText = false,
+  locale = "en",
 }: SiteShellProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const isAmharic = locale === "am";
+  const shellContent = isAmharic ? amharicContent.shell : englishShellContent;
+  const profile = isAmharic ? amharicContent.companyProfile : companyProfile;
+  const contact = isAmharic ? amharicContent.contactContent : contactContent;
+  const newsletter = isAmharic
+    ? amharicContent.newsletterContent
+    : newsletterContent;
+  const localizedNavLinks = isAmharic ? amharicContent.navLinks : navLinks;
+  const homeHref = isAmharic ? "/am" : "/";
+  const orderHref = isAmharic ? "/am/contact" : "/contact";
+  const languageHref = getLanguageHref(currentPath, locale);
+  const englishRoutePath = getEnglishRoutePath(currentPath);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -179,32 +259,35 @@ export default function SiteShell({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const headerActive = isScrolled || currentPath === "/contact";
+  const headerActive = isScrolled || englishRoutePath === "/contact";
   const navTextDark = headerActive || forceDarkNavText;
 
   return (
-    <div className="min-h-screen bg-[var(--color-surface)] text-[var(--color-on-surface)]">
+    <div
+      className={`min-h-screen bg-[var(--color-surface)] text-[var(--color-on-surface)] ${
+        isAmharic ? "font-amharic" : ""
+      }`}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-white">
-        Skip to main content
+        {shellContent.skipToContent}
       </a>
 
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerActive ? "border-b border-[var(--color-outline-variant)]/20 bg-white/90 backdrop-blur-xl shadow-sm" : "bg-transparent"}`}>
         <div className="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between px-5 md:h-24 md:px-8 lg:px-12">
           <Link
-            href="/"
+            href={homeHref}
             className="inline-flex items-center rounded-xl p-1 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40">
             <Image
               src="/Beklak Logo-14.png"
-              alt={`${companyProfile.name} logo`}
+              alt={`${profile.name} logo`}
               width={300}
               height={90}
               className="h-14 w-auto object-contain md:h-20"
               sizes="(max-width: 768px) 180px, 260px"
             />
-            <span className="sr-only">{companyProfile.name}</span>
+            <span className="sr-only">{profile.name}</span>
           </Link>
 
           {/* Right side: nav + actions */}
@@ -212,7 +295,7 @@ export default function SiteShell({
             <nav
               className="hidden items-center gap-4 lg:flex xl:gap-6"
               aria-label="Primary navigation">
-              {navLinks.map((link) => {
+              {localizedNavLinks.map((link) => {
                 const active = isActivePath(currentPath, link.href);
 
                 const secondVideo = forceDarkNavText;
@@ -247,21 +330,37 @@ export default function SiteShell({
             </nav>
 
             <Link
-              href="/contact"
+              href={languageHref}
+              className={`hidden rounded-full border px-4 py-2.5 font-headline text-sm font-bold shadow-sm transition hover:scale-[1.02] lg:inline-flex ${
+                headerActive
+                  ? "border-[var(--color-primary)]/25 bg-white text-[var(--color-primary)]"
+                  : "border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
+              }`}>
+              {shellContent.languageLabel}
+            </Link>
+
+            <Link
+              href={orderHref}
               className={`hidden rounded-full px-5 py-2.5 font-headline text-sm font-bold shadow-lg transition hover:scale-[1.02] lg:inline-flex ${
                 headerActive
                   ? "bg-[var(--color-primary)] text-white shadow-blue-900/20"
                   : "bg-white text-[var(--color-primary)] shadow-black/10 hover:bg-white/90"
               }`}>
-              Order Now
+              {shellContent.orderNow}
             </Link>
 
             {/* Mobile hamburger */}
             <MobileMenu
-              navLinks={navLinks}
+              navLinks={localizedNavLinks}
               currentPath={currentPath}
               headerActive={headerActive}
               forceDarkNavText={forceDarkNavText}
+              orderHref={orderHref}
+              orderLabel={shellContent.orderNow}
+              languageHref={languageHref}
+              languageLabel={shellContent.languageLabel}
+              openMenuLabel={shellContent.openMenu}
+              closeMenuLabel={shellContent.closeMenu}
             />
           </div>
         </div>
@@ -274,10 +373,10 @@ export default function SiteShell({
         <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-56 md:grid-cols-[1.05fr_0.72fr_0.78fr_1.15fr] md:items-start">
           {/* Column 1: Logo & Summary */}
           <div className="max-w-[230px] space-y-6">
-            <Link href="/" className="inline-flex items-start">
+            <Link href={homeHref} className="inline-flex items-start">
               <Image
                 src="/Beklak Logo-14.png"
-                alt={`${companyProfile.name} logo`}
+                alt={`${profile.name} logo`}
                 width={260}
                 height={80}
                 className="h-20 w-auto object-contain drop-shadow-sm mt-6 md:h-20"
@@ -286,9 +385,7 @@ export default function SiteShell({
             </Link>
             <div className="flex gap-4 items-start">
               <p className="text-xs font-light leading-relaxed text-black">
-                Beklac Dairy produces fresh, nutritious dairy products through
-                careful milk sourcing, strict quality testing, hygienic
-                processing, and reliable distribution.
+                {profile.summary}
               </p>
             </div>
           </div>
@@ -296,10 +393,10 @@ export default function SiteShell({
           {/* Column 2: Quick Links */}
           <div className="space-y-4 md:pt-8">
             <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
-              QUICK LINKS
+              {shellContent.quickLinks}
             </h4>
             <ul className="space-y-3 text-[11px] font-light text-black">
-              {navLinks.map((link) => (
+              {localizedNavLinks.map((link) => (
                 <li key={`footer-${link.href}`}>
                   <Link
                     href={link.href}
@@ -313,19 +410,19 @@ export default function SiteShell({
 
           <div className="space-y-4 md:pt-8">
             <h4 className="font-headline text-base font-bold tracking-wide text-[var(--color-primary)]">
-              CONTACT
+              {shellContent.contact}
             </h4>
             <div className="space-y-3 text-[11px] font-light leading-relaxed text-black">
               <p>
-                {contactContent.officeHint ||
+                {contact.officeHint ||
                   "Tulefa, in the green highlands where Oromia and Amhara meet."}
               </p>
-              <p>{contactContent.email}</p>
-              <p>{contactContent.phone}</p>
+              <p>{contact.email}</p>
+              <p>{contact.phone}</p>
             </div>
           </div>
 
-          <NewsletterSignup />
+          <NewsletterSignup copy={newsletter} />
         </div>
 
         {/* --- The Grass Layer --- */}
@@ -346,8 +443,8 @@ export default function SiteShell({
         {/* Copyright overlay on the grass */}
         <div className="absolute bottom-6 left-0 z-40 flex w-full items-center justify-center gap-4">
           <span className="text-xs font-medium text-[#efe6d8] drop-shadow-md">
-            © {new Date().getFullYear()} {companyProfile.name}. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} {profile.name}.{" "}
+            {shellContent.rights}
           </span>
         </div>
       </footer>

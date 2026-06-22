@@ -8,7 +8,6 @@ const aboutImages = {
   story:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuD5SQcLiDSZn_5CHpssZ9ZZRxefpVhQZPBsdxkuopDIx3e_jAQdpqVMoiLbmYUdhXZhFd12OQubUs7jEOG-aKXxPmooDJpxIuGj-mEN6aX2EMF7KjNMMd5Keu0Ih9lIbOiqNjR3FfaCZmInTdo09sgdsW4hxZJmz6IjOZVklSk6ZvGa8Qwle8bLUZiy1pAXfNQgHp9kjZXkAQQYS_kCARP6fq1BPfQh-xakMl3nqdzWoZfJdySvhUz1j-4E_IpCsTEdkZF6VOG9SQ8J",
   mission: "/about3.png",
-  ceo: "",
   teamLead:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCYIxT6I2I941Knk9mD3fPhD-qG_8vQmGCyQ01is2wODlzWjm-UHfY0jMnfRQlcQBSq-wlZcnAuPn9tYgvoZQPdfoo8t4xTeap6xvKZM1VdbiQ3C7XT-T4xg4I-5iO3-be7CbuyaRXuP-YDkoIti3z1638kxANEp0WqsNDY3Z5QVFBoZrKvzGqbya-E3R0adPfLfveGnfix_AgFKIUrRcvMbHhlW7GWw8Cu47mjREFsEGjS1Yb3ZtP1T6uPRL9y-l6JQli6hiP-TI-8",
   teamA:
@@ -96,47 +95,25 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-[var(--color-surface-container-low)] py-20">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <div className="relative min-h-[430px] overflow-hidden rounded-[2rem] bg-[var(--color-primary)] shadow-2xl">
-              {aboutImages.ceo ? (
-                <Image
-                  src={aboutImages.ceo}
-                  alt={`${aboutContent.ceoMessage.name}, ${aboutContent.ceoMessage.role}`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                />
-              ) : (
-                <div className="flex min-h-[430px] items-center justify-center bg-[var(--color-primary)] px-8 text-center">
-                  <div>
-                    <p className="font-headline text-8xl font-extrabold leading-none text-white/95">
-                      TZ
-                    </p>
-                    <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-[var(--color-secondary-container)]" />
-                  </div>
-                </div>
-              )}
-              <div className="absolute inset-x-0 bottom-0 bg-black/45 p-6 text-white backdrop-blur-sm">
-                <p className="font-headline text-2xl font-bold">
-                  {aboutContent.ceoMessage.name}
-                </p>
-                <p className="mt-1 text-sm uppercase tracking-widest text-white/80">
-                  {aboutContent.ceoMessage.role}
-                </p>
-              </div>
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <h2 className="font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
+              A Message from Our CEO
+            </h2>
+            <div className="mt-6 border-l-4 border-[var(--color-secondary)] pl-5">
+              <p className="font-headline text-2xl font-bold text-[var(--color-primary)]">
+                {aboutContent.ceoMessage.name}
+              </p>
+              <p className="mt-2 font-label text-sm font-bold uppercase tracking-[0.18em] text-[var(--color-on-surface-variant)]">
+                {aboutContent.ceoMessage.role}
+              </p>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <h2 className="mt-3 font-headline text-4xl font-extrabold leading-tight text-[var(--color-primary)] md:text-5xl">
-              A Message from Our CEO
-            </h2>
-            <div className="mt-7 space-y-5 text-base leading-relaxed text-[var(--color-on-surface-variant)] md:text-lg">
-              {aboutContent.ceoMessage.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+          <div className="space-y-5 text-base leading-relaxed text-[var(--color-on-surface-variant)] md:text-lg">
+            {aboutContent.ceoMessage.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </div>
       </section>

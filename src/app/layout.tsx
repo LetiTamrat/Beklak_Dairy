@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, Work_Sans } from "next/font/google";
+import {
+  Inter,
+  Noto_Sans_Ethiopic,
+  Plus_Jakarta_Sans,
+  Work_Sans,
+} from "next/font/google";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -20,6 +25,12 @@ const workSans = Work_Sans({
   weight: ["400", "500", "600"],
 });
 
+const notoSansEthiopic = Noto_Sans_Ethiopic({
+  variable: "--font-noto-ethiopic",
+  subsets: ["ethiopic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export const metadata: Metadata = {
   title: "Beklac Dairy | Freshness You Can Trust",
   description:
@@ -34,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${workSans.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${workSans.variable} ${notoSansEthiopic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
