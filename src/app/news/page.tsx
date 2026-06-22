@@ -41,7 +41,30 @@ export default function NewsPage() {
             </h2>
           </div>
 
-          <div className="grid items-start gap-8 lg:grid-cols-[1.12fr_0.88fr]">
+          <aside className="rounded-[2rem] bg-[var(--color-primary)] p-7 text-white shadow-lg md:p-9">
+            <div className="grid gap-6 lg:grid-cols-[0.65fr_1fr] lg:items-start">
+              <div>
+                <h2 className="font-headline text-3xl font-extrabold leading-tight md:text-4xl">
+                  Updates We Share
+                </h2>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-blue-100">
+                  {featuredPost.excerpt}
+                </p>
+              </div>
+
+              <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {newsContent.updateTopics.map((topic) => (
+                  <li
+                    key={topic}
+                    className="border-b border-white/20 pb-3 text-sm leading-relaxed text-blue-100">
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+
+          <div className="mt-8">
             <article
               id="first-production"
               className="flex flex-col rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-[var(--color-outline-variant)]/20 md:p-12">
@@ -82,27 +105,6 @@ export default function NewsPage() {
                 </div>
               </div>
             </article>
-
-            <aside className="self-start rounded-[2rem] bg-[var(--color-primary)] p-7 text-white shadow-lg md:p-8">
-              <div>
-                <h2 className="font-headline text-3xl font-extrabold leading-tight md:text-4xl">
-                  Updates We Share
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-blue-100">
-                  {featuredPost.excerpt}
-                </p>
-              </div>
-
-              <ul className="mt-6 space-y-3">
-                {newsContent.updateTopics.map((topic) => (
-                  <li
-                    key={topic}
-                    className="border-b border-white/20 pb-3 text-sm leading-relaxed text-blue-100 last:border-b-0 last:pb-0">
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-            </aside>
           </div>
         </div>
       </section>
