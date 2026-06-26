@@ -77,7 +77,7 @@ export default function AmharicAboutPage() {
               </div>
               <div className="rounded-2xl bg-[var(--color-surface-container-low)] p-5">
                 <p className="font-headline text-3xl font-extrabold text-[var(--color-secondary)]">
-                  Daily
+                  እለታዊ
                 </p>
                 <p className="mt-1 text-xs font-label uppercase tracking-widest text-[var(--color-on-surface-variant)]">
                   {aboutContent.labels.freshProcessing}
@@ -199,7 +199,7 @@ export default function AmharicAboutPage() {
                 sizes="(max-width: 768px) 100vw, 40vw"
               />
               <div className="absolute inset-x-0 bottom-0 bg-[var(--color-primary)]/80 p-5 text-sm leading-relaxed text-white backdrop-blur-sm md:m-4 md:rounded-xl">
-                {aboutContent.story}
+                {aboutContent.missionStory}
               </div>
             </div>
           </div>

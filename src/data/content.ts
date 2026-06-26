@@ -90,10 +90,7 @@ export const aboutContent = {
     name: "Tewodros Zewde",
     role: "Chief Executive Officer",
     paragraphs: [
-      "In 1990 E.C. (1997/1998 G.C.), Tewodros Zewde met a Dutch Christian businessman in Addis Ababa at the Sodere Recreation Center, now known as the Sodere Resort Hotel. The Dutch investor explained that he was engaged in agriculture at a place called Genesis Farms in Debre Zeyit, and he invited Tewodros to move from Sodere to a location called Alema Farms, also in Debre Zeyit.",
-      "While working at Genesis Farms, Tewodros was granted a foreign scholarship in Science and Technology. He traveled to China, where he studied animal breeding, milk processing, storage, and distribution, before returning to his home country.",
-      "Equipped with this knowledge and with the assistance of the owners of Genesis Farms, he established Holland Dairy. However, due to a lack of sufficient capital, he offered shares to two other Dutch investors. After working as a co-owner and manager of Holland Dairy, he eventually sold all of his shares and established the current Beklac Dairy.",
-      "In the meantime, he traveled privately to various European countries to gain extensive experience in the dairy sector. Today, he is making a strong effort at Beklac Dairy to produce higher-quality products and make them accessible and affordable to the entire community.",
+      "Beklac Dairy was founded by Mr. Tewodros Zewdie, whose distinguished journey in the dairy industry has been shaped by international education, practical experience, and a lifelong commitment to advancing dairy development. Drawing on knowledge gained through specialized training abroad and years of industry management, he established Beklac Dairy with a vision to deliver excellence in dairy production. Today, Beklac Dairy is dedicated to producing safe, nutritious, and high-quality dairy products that are both accessible and affordable, while supporting healthy communities, empowering local dairy farmers, and contributing to the sustainable growth of Ethiopia’s dairy sector.",
     ],
   },
   missionPoints: [
@@ -243,7 +240,7 @@ export const contactContent = {
   heroTitle: "Talk to Beklac Dairy",
   heroSubtitle:
     "For product inquiries, distribution discussions, or partnership opportunities, our team is ready to help.",
-  officeHint: "Tulefa, North Shewa",
+  officeHint: "North Shewa, Ethiopia",
   email: "info@BeklacDairy.com",
   phone: "+251 990179977",
   contactSource: "fallback-mock" as CopySource,
