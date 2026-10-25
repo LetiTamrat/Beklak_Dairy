@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  beklac-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: beklac-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # ── Copy .env.example → .env and fill in the real values ──
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+    # Optional: uncomment to mount a .env file from the host instead
+    # env_file:
+    #   - .env

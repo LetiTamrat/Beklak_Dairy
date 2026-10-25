@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BOT_TOKEN = "8642953155:AAGPZyxlGC_HYoSFNaZGrAB1-5FcG92JvCk";
-const CHAT_ID = "1766956588";
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? "";
+const CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? "";
 
 interface ContactFormData {
   name: string;

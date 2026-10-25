@@ -1,0 +1,28 @@
+# Dependencies (will be installed fresh inside Docker)
+node_modules
+
+# Next.js build output (will be built inside Docker)
+.next
+out
+
+# Environment files — NEVER ship secrets into the image
+.env
+.env.local
+.env.*.local
+
+# Development / editor files
+.git
+.gitignore
+.vscode
+.idea
+*.log
+build.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation (not needed in production image)
+README.md
+AGENTS.md
+CONTENT_REVIEW.md
